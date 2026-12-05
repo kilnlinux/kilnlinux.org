@@ -10,8 +10,10 @@
     font-size: 16px;
     line-height: 1.6;
   }
-  h1, h2, h3 { color: var(--color-heading); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
-  a { color: var(--color-accent); }
+  /* Serif, regular weight: the type carries the page, not boxes. */
+  h1, h2, h3 { color: var(--color-heading); font-family: var(--font-serif); font-weight: 400; line-height: 1.05; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(3rem, 2rem + 4vw, 5.5rem); text-wrap: balance; }
+  a { color: var(--color-accent); text-underline-offset: 0.2em; }
   a:hover { color: var(--color-heading); }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
   :not(pre) > code { @apply rounded-sm bg-well px-1 py-px font-mono text-[0.875em] text-heading; }
@@ -20,42 +22,38 @@
   }
 }
 
-/* Secondary text: captions, table heads. */
-@utility label { @apply text-sm text-mute; }
+/* Mono metadata: section numbers, labels, versions. */
+@utility meta { @apply font-mono text-xs leading-5 tracking-wide text-mute; }
 
 /* Button base; .btn-primary and .btn-ghost add colour. */
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-medium no-underline transition-colors; }
+@utility btn { @apply inline-flex items-center justify-center gap-3 rounded-sm px-4 py-2.5 font-mono text-[0.8125rem] no-underline transition-colors duration-150; }
 
 @utility link { @apply text-accent hover:text-heading hover:underline; }
 
 @layer components {
-  .wrap { @apply mx-auto w-full max-w-[72rem] px-5 sm:px-8; }
+  .wrap { @apply mx-auto w-full max-w-[90rem] px-4 sm:px-8 lg:px-12; }
 
   /* Buttons. */
-  .btn-primary { @apply btn bg-accent text-white shadow-sm hover:bg-accent-2 hover:text-white; }
-  .btn-ghost { @apply btn border border-rule-2 bg-page text-heading hover:border-heading hover:text-heading; }
+  .btn-primary { @apply btn bg-accent text-white hover:bg-heading hover:text-white; }
+  .btn-ghost { @apply btn border border-heading text-heading hover:bg-heading hover:text-white; }
+  .arrow { @apply inline-block transition-transform duration-150 ease-out; }
+  a:hover > .arrow, a:focus-visible > .arrow { @apply translate-x-1; }
 
-  /* Rounded surface for grouped content. */
-  .card { @apply rounded-xl border border-rule bg-page p-6 shadow-[0_1px_2px_rgb(0_0_0/0.04)]; }
-  .pill { @apply inline-flex items-center gap-2 rounded-full bg-accent-low px-3 py-1 text-sm font-medium text-accent-2; }
-
-  /* Key/value sheet. */
-  .sheet { @apply border-t border-rule text-sm; }
-  .sheet > div { @apply grid grid-cols-[8rem_1fr] gap-4 border-b border-rule py-2; }
-  .sheet dt { @apply text-mute; }
+  /* Key/value sheet: thin rules, mono keys. */
+  .sheet { @apply border-t border-heading text-sm; }
+  .sheet > div { @apply grid grid-cols-[minmax(7rem,30%)_1fr] gap-4 border-b border-rule py-2.5; }
+  .sheet dt { @apply meta pt-px; }
   .sheet dd { @apply text-heading; }
 
-  /* Tables. */
-  .table { @apply w-full border-collapse text-left text-sm; }
-  .table thead th { @apply border-b-2 border-rule-2 px-3 py-2 font-semibold text-heading; }
-  .table td { @apply border-b border-rule px-3 py-2 align-baseline; }
-  .table tbody tr:nth-child(odd) { @apply bg-well; }
-
   /* Long-form text. */
-  .prose-k { @apply max-w-[46rem]; }
+  .prose-k { @apply max-w-[40rem]; }
   .prose-k > * + * { @apply mt-4; }
-  .prose-k h2 { @apply mt-10 text-2xl; }
+  .prose-k h2 { @apply mt-12 text-4xl; }
+  .prose-k h3 { @apply mt-8 text-2xl; }
   .prose-k a { @apply link; }
   .prose-k strong { @apply font-semibold text-heading; }
-  .prose-k code { @apply whitespace-nowrap; }
+  .prose-k ul { @apply list-disc space-y-1 pl-5 marker:text-mute; }
+  .prose-k img { @apply border border-rule; }
+  .prose-k pre { @apply overflow-x-auto bg-well p-4 font-mono text-code; }
+  .prose-k pre code { @apply bg-transparent p-0; }
 }

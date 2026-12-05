@@ -2,6 +2,8 @@
 import { DOCS } from '../data/site';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import Layers from '../components/art/Layers.astro';
 import { kilnVersion } from '../data/kiln';
 
 const facts = [
@@ -9,69 +11,82 @@ const facts = [
   ['Packages', 'pacman, official Arch repositories'],
   ['Profiles', `kiln ${kilnVersion}`],
   ['Init', 'systemd'],
+  ['Kernel', 'linux; the installer offers others'],
   ['Boot', 'systemd-boot, GRUB or Limine; UEFI and BIOS'],
+  ['Filesystem', 'ext4 or btrfs, optional LUKS2'],
+  ['Swap', 'zram, half of RAM up to 4 GiB'],
   ['Desktop', 'XFCE by default; KDE Plasma, GNOME, twmx, i3, Sway, Hyprland or none'],
+  ['Display', 'X11 for XFCE; Wayland for Plasma, GNOME, Sway, Hyprland'],
+  ['Memory', '491 MiB on the XFCE desktop, 2 GiB VM'],
+  ['Updates', 'Rolling, with pacman -Syu'],
   ['Apps', 'Firefox, LibreOffice, VLC and the Kiln Control Center'],
   ['License', 'MIT'],
 ];
 ---
-<Base title="About" description="The goals and design of Kiln Linux, a minimal distribution based on Arch Linux.">
+<Base title="About" description="The goals and design of Kiln Linux, an Arch-based everyday desktop that stays light on old laptops.">
   <PageHeader
+    index="01 / About"
     title="About Kiln Linux"
     lede="Kiln is Arch Linux set up as an everyday desktop that stays light on old laptops: a live ISO, an installer, XFCE with Kiln's look, the Control Center, and the kiln tool for package profiles."
-  />
+  >
+    <Layers />
+  </PageHeader>
 
-  <div class="wrap">
-    <div class="grid gap-y-10 pt-4 md:grid-cols-12 md:gap-x-10">
-      <aside class="md:col-span-3 md:row-start-1" aria-labelledby="facts">
-        <h2 id="facts" class="text-sm font-medium text-heading">At a glance</h2>
-        <dl class="mt-4 space-y-3 text-sm">
-          {facts.map(([k, v]) => <div><dt class="text-mute">{k}</dt><dd class="text-heading">{v}</dd></div>)}
-        </dl>
-      </aside>
-
-      <article class="prose-k md:col-span-9 md:row-start-1 [&>h2:first-child]:mt-0">
-        <h2>Goals</h2>
-        <p>
-          A small, readable Arch system you can install in a few minutes. Nothing replaces pacman, systemd or the Arch
-          repositories. An installed Kiln system is an Arch system with a different <code>os-release</code>, some
-          defaults, and <code>kiln</code>.
-        </p>
-
-        <h2>Design</h2>
-        <p>
-          <strong>pacman is the only package database.</strong> kiln asks pacman everything and never reads
-          <code>/var/lib/pacman</code> itself. Its own state is one small file, <code>/var/lib/kiln/state.toml</code>,
-          listing active profiles and the packages kiln installed for each.
-        </p>
-        <p>
-          <strong>kiln never removes what you installed.</strong> Packages already present when you apply a profile
-          aren’t recorded, so <code>kiln remove --purge</code> can’t touch them.
-        </p>
-        <p>
-          <strong>No partial upgrades.</strong> kiln never runs <code>pacman -Sy</code>. Update with
-          <code>pacman -Syu</code>, as on any Arch system.
-        </p>
-        <p>
-          <strong>You can read the installer.</strong> <code>kiln-install</code> is a bash script that calls
-          <code>sfdisk</code>, <code>pacstrap</code>, <code>genfstab</code>, <code>arch-chroot</code> and
-          <code>bootctl</code> itself, with no wrapper library in between.
-        </p>
-
-        <h2>Status</h2>
-        <p>
-          Kiln is in beta. Unattended installs pass in QEMU on UEFI and BIOS, with every boot loader, LUKS2, ext4 and
-          btrfs, and every desktop; the XFCE test also logs in and opens the Control Center. Kiln has been installed on
-          one real machine and works there.
-          The <a href={`${DOCS}/status/`}>status page</a> lists what works.
-        </p>
-
-        <h2>Contributing</h2>
-        <p>
-          Testing installs in QEMU or on real hardware helps most right now. Start with the
-          <a href={`${DOCS}/contributing/`}>contributing guide</a>.
-        </p>
-      </article>
+  <Section mark="A" title="Goals">
+    <div class="prose-k">
+      <p>
+        A small, readable Arch system you can install in a few minutes. Nothing replaces pacman, systemd or the Arch
+        repositories. An installed Kiln system is an Arch system with a different <code>os-release</code>, some
+        defaults, and a small <code>[kiln]</code> repository with <code>kiln</code>, the Control Center and Kiln’s
+        branding.
+      </p>
     </div>
-  </div>
+  </Section>
+
+  <Section mark="B" title="Design">
+    <dl class="max-w-[44rem] [&>div]:grid [&>div]:gap-x-6 [&>div]:border-t [&>div]:border-rule [&>div]:py-4 sm:[&>div]:grid-cols-[14rem_1fr] [&_dt]:font-serif [&_dt]:text-2xl [&_dt]:leading-tight [&_dt]:text-heading">
+      <div>
+        <dt>pacman is the only package database</dt>
+        <dd>kiln asks pacman everything and never reads <code>/var/lib/pacman</code> itself. Its own state is one small file, <code>/var/lib/kiln/state.toml</code>, listing active profiles and the packages kiln installed for each.</dd>
+      </div>
+      <div>
+        <dt>kiln never removes what you installed</dt>
+        <dd>Packages already present when you apply a profile aren’t recorded, so <code>kiln remove --purge</code> can’t touch them.</dd>
+      </div>
+      <div>
+        <dt>No partial upgrades</dt>
+        <dd>kiln never runs <code>pacman -Sy</code>. Update with <code>pacman -Syu</code>, as on any Arch system.</dd>
+      </div>
+      <div>
+        <dt>You can read the installer</dt>
+        <dd><code>kiln-install</code> is a bash script that calls <code>sfdisk</code>, <code>pacstrap</code>, <code>genfstab</code>, <code>arch-chroot</code> and <code>bootctl</code> itself, with no wrapper library in between.</dd>
+      </div>
+    </dl>
+  </Section>
+
+  <Section mark="C" title="Specifications" id="facts">
+    <dl class="sheet max-w-[44rem]">
+      {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+  </Section>
+
+  <Section mark="D" title="Status">
+    <div class="prose-k">
+      <p>
+        Kiln is in beta. Unattended installs pass in QEMU on UEFI and BIOS, with every boot loader, LUKS2, ext4 and
+        btrfs, and every desktop; the XFCE test also logs in and opens the Control Center. One real machine runs
+        Kiln so far, and it works.
+        The <a href={`${DOCS}/status/`}>status page</a> lists what works.
+      </p>
+    </div>
+  </Section>
+
+  <Section mark="E" title="Contributing">
+    <div class="prose-k">
+      <p>
+        Testing installs in QEMU or on real hardware helps most right now. Start with the
+        <a href={`${DOCS}/contributing/`}>contributing guide</a>.
+      </p>
+    </div>
+  </Section>
 </Base>

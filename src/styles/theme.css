@@ -1,25 +1,26 @@
-/* Kiln design tokens. Light and warm: soft surfaces, rounded cards, kiln brick for actions and links. */
+/* Kiln design tokens. White paper, warm greys, kiln brick for actions and links. Square corners, hairlines. */
 @theme {
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
   --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
 
   --color-page: #ffffff;       /* page */
-  --color-well: #f6f4f1;       /* code, callouts */
+  --color-well: #f6f4f1;       /* code, panels */
   --color-rule: #e3e0db;       /* hairlines */
   --color-rule-2: #c9c4bc;     /* stronger lines */
   --color-mute: #6b665f;       /* secondary text */
   --color-fg: #33302c;         /* body text */
   --color-heading: #111111;    /* headings */
 
-  /* Brand: kiln brick. The navbar background and link colour. */
+  /* Brand: kiln brick. Links, buttons, illustration accents. */
   --color-accent: #a4471f;
-  --color-accent-2: #7f3415;   /* hover on buttons */
-  --color-accent-low: #f7e6dd; /* tinted surfaces: callouts, pills */
+  --color-accent-2: #7f3415;   /* hover on buttons, dark side of illustrations */
+  --color-accent-low: #f7e6dd; /* tinted surfaces */
 
-  --radius-sm: 4px;
-  --radius-xl: 14px;
-  --radius-2xl: 22px;
+  --radius-sm: 2px;
 
   --text-code: 0.875rem;
   --text-code--line-height: 1.6;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }

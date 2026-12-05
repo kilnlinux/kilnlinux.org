@@ -2,6 +2,7 @@
 @import '@fontsource-variable/ibm-plex-sans';
 @import '@fontsource/ibm-plex-mono/400.css';
 @import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/instrument-serif/400.css';
 
 /* Starlight's light theme: "white" is the darkest text, "black" the page. */
 :root,
@@ -31,22 +32,35 @@
   --sl-color-text-accent: #a4471f;
 }
 
-/* Light blurred header with a brick wordmark, as on kilnlinux.org. */
-.header { backdrop-filter: blur(12px); }
-/* Same spacing as the kilnlinux.org wordmark (src/components/Wordmark.astro): 20px mark, 0.625rem gap. */
-.site-title { color: #a4471f; font-weight: 600; font-size: 1.25rem; gap: 0.625rem; letter-spacing: -0.02em; }
-.site-title img { height: 1.25rem; width: auto; }
-.header site-search button { border-radius: 999px; }
+/* Same look as kilnlinux.org: hairlines, square corners, serif headings at regular weight, mono metadata. */
+.header { border-bottom: 1px solid var(--sl-color-hairline); }
+/* Same as the kilnlinux.org wordmark (src/components/Wordmark.astro): serif name, 22px mark. */
+.site-title { color: #a4471f; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 1.75rem; gap: 0.625rem; }
+.site-title img { height: 1.375rem; width: auto; }
+.header site-search button { border-radius: 2px; font-family: var(--sl-font-mono); font-size: 0.8125rem; }
 
-.sl-markdown-content :is(h1, h2, h3) { font-weight: 600; letter-spacing: -0.02em; }
-h1#_top { font-weight: 600; letter-spacing: -0.02em; }
+h1#_top, .sl-markdown-content :is(h1, h2, h3) {
+  font-family: 'Instrument Serif', serif; font-weight: 400; letter-spacing: -0.01em; line-height: 1.1;
+}
+h1#_top { font-size: clamp(2.75rem, 2rem + 3vw, 4.5rem); }
+.sl-markdown-content h2 { font-size: 2.25rem; }
+.sl-markdown-content .sl-heading-wrapper.level-h2 { border-top: 1px solid var(--sl-color-hairline); padding-top: 1rem; }
+.sl-markdown-content h3 { font-size: 1.625rem; }
 .sl-markdown-content a:hover { color: var(--sl-color-white); }
 .sl-markdown-content td:first-child code { white-space: nowrap; }
+.sl-markdown-content th { font-family: var(--sl-font-mono); font-size: 0.75rem; font-weight: 400; color: var(--sl-color-gray-3); }
+.sl-markdown-content kbd { font-family: var(--sl-font-mono); font-size: 0.8125em; border: 1px solid var(--sl-color-hairline-shade); border-bottom-width: 2px; padding: 0 0.35em; border-radius: 2px; }
+
+/* Sidebar and table of contents: mono, active page in brick with a rule, no pills. */
+.sidebar-content { font-family: var(--sl-font-mono); font-size: 0.8125rem; }
+.sidebar-content .large { font-family: var(--sl-font-mono); font-size: 0.75rem; color: var(--sl-color-gray-3); font-weight: 400; }
+.sidebar-content a { border-radius: 0; }
 .sidebar-content a[aria-current='page'] {
-  background: var(--sl-color-accent-low); color: var(--sl-color-accent-high); font-weight: 600;
+  background: none; color: var(--sl-color-accent); font-weight: 400; box-shadow: inset 2px 0 var(--sl-color-accent);
 }
-.expressive-code { --ec-brdRad: 14px; }
-.sidebar-content a { border-radius: 999px; }
+starlight-toc h2, mobile-starlight-toc .toggle { font-family: var(--sl-font-mono); font-size: 0.75rem; font-weight: 400; }
+starlight-toc a { font-size: 0.8125rem; }
+.expressive-code { --ec-brdRad: 0; --ec-frm-frameBoxShdCssVal: none; }
 /* No social links or theme picker, so drop the divider Starlight puts before them. */
 .header .social-icons::after { display: none; }
 mobile-starlight-toc nav { background: var(--sl-color-bg); border-bottom: 1px solid var(--sl-color-hairline); }
