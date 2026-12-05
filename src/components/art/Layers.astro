@@ -1,0 +1,24 @@
+---
+// The system as stacked isometric slabs: Arch at the bottom, then pacman and systemd, kiln, the desktop.
+// Inside a .group, they lift apart on hover or focus.
+const w = 110, h = 55, t = 12, cx = 160;
+const slabs = [
+  { top: 'var(--color-accent)', side: 'var(--color-accent-2)', lift: -20 },   // desktop
+  { top: 'var(--color-accent-low)', side: 'var(--color-rule-2)', lift: -7 },  // kiln
+  { top: 'var(--color-page)', side: 'var(--color-rule)', lift: 6 },           // pacman, systemd
+  { top: 'var(--color-well)', side: 'var(--color-rule-2)', lift: 19 },        // Arch
+];
+---
+<svg viewBox="0 0 320 260" class="layers h-auto w-full" aria-hidden="true">
+  {slabs.map((s, i) => ({ s, i, y: 40 + i * 30 })).reverse().map(({ s, y }) => (
+    <g style={`--lift:${s.lift}px`} stroke="var(--color-heading)" stroke-width="1" stroke-linejoin="round">
+      <path fill={s.side} d={`M${cx - w},${y + h} L${cx},${y + 2 * h} L${cx},${y + 2 * h + t} L${cx - w},${y + h + t} Z`} />
+      <path fill={s.side} d={`M${cx + w},${y + h} L${cx},${y + 2 * h} L${cx},${y + 2 * h + t} L${cx + w},${y + h + t} Z`} />
+      <path fill={s.top} d={`M${cx},${y} L${cx + w},${y + h} L${cx},${y + 2 * h} L${cx - w},${y + h} Z`} />
+    </g>
+  ))}
+</svg>
+<style>
+  .layers g { transition: transform 450ms var(--ease-out); }
+  :global(.group:is(:hover, :focus-within)) .layers g { transform: translateY(var(--lift)); }
+</style>

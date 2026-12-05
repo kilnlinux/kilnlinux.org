@@ -1,34 +1,29 @@
 ---
 import { DOCS, SEARCH, SITE } from '../data/site';
 import { repo } from '../data/kiln';
-import Wordmark from './Wordmark.astro';
+import Logo from './Logo.astro';
 
 const year = new Date().getFullYear();
-const columns = [
-  { title: 'Kiln', links: [['Download', `${SITE}/download`], ['Profiles', SEARCH], ['About', `${SITE}/about`]] },
-  { title: 'Learn', links: [['Documentation', `${DOCS}/`], ['Install guide', `${DOCS}/installation/`], ['Status', `${DOCS}/status/`]] },
-  { title: 'Project', links: [['GitHub', repo], ['Issues', `${repo}/issues`], ['Contributing', `${DOCS}/contributing/`]] },
+const links = [
+  ['About', `${SITE}/about`], ['Profiles', SEARCH], ['Updates', `${SITE}/updates`], ['Download', `${SITE}/download`],
+  ['Documentation', `${DOCS}/`], ['Install guide', `${DOCS}/installation/`], ['Status', `${DOCS}/status/`],
+  ['GitHub', repo], ['Issues', `${repo}/issues`], ['Contributing', `${DOCS}/contributing/`],
 ];
 ---
-<footer class="mt-24 border-t border-rule bg-well">
-  <div class="wrap grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-5">
-    <div class="lg:col-span-2">
-      <span class="text-accent"><Wordmark /></span>
-      <p class="mt-3 max-w-xs text-sm text-mute">A minimal distribution based on Arch Linux.</p>
+<footer class="mt-24 border-t border-heading">
+  <div class="wrap grid gap-x-6 gap-y-8 py-10 font-mono text-[0.8125rem] lg:grid-cols-12">
+    <div class="flex gap-3 text-accent lg:col-span-3">
+      <Logo size={18} class="mt-0.5" />
+      <p class="meta">Kiln Linux<br />A minimal distribution based on Arch Linux.</p>
     </div>
-    {columns.map((c) => (
-      <nav aria-label={c.title}>
-        <h2 class="text-sm font-semibold text-heading">{c.title}</h2>
-        <ul class="mt-3 space-y-2 text-sm">
-          {c.links.map(([label, href]) => <li><a href={href} class="text-fg no-underline hover:text-accent">{label}</a></li>)}
-        </ul>
-      </nav>
-    ))}
-  </div>
-  <div class="wrap">
-    <div class="border-t border-rule py-6 text-sm text-mute sm:flex sm:justify-between">
-      <p>Copyright {year} Kiln Linux contributors. MIT licensed.</p>
-      <p class="mt-1 sm:mt-0">Linux® is a registered trademark of Linus Torvalds.</p>
+    <nav aria-label="Footer" class="lg:col-span-6">
+      <ul class="grid grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-3">
+        {links.map(([label, href]) => <li><a href={href} class="text-heading no-underline hover:text-accent hover:underline">{label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="meta lg:col-span-3 lg:text-right">
+      <p>© {year} Kiln Linux contributors. MIT licensed.</p>
+      <p>Linux® is a registered trademark of Linus Torvalds.</p>
     </div>
   </div>
 </footer>

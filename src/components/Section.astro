@@ -1,13 +1,16 @@
 ---
-// A page section: a heading, then the content.
-interface Props { title: string; lead?: string; id?: string }
-const { title, lead, id } = Astro.props;
+// A page section: a mono marker and serif heading in the left columns, the content on the right.
+interface Props { title: string; lead?: string; id?: string; mark?: string }
+const { title, lead, id, mark } = Astro.props;
 const headingId = id ?? title.toLowerCase().replace(/\W+/g, '-');
 ---
-<section aria-labelledby={headingId} class="wrap pt-12">
-  <h2 id={headingId} class="text-3xl">{title}</h2>
-  <div class="mt-5 min-w-0">
-    {lead && <p class="mb-5 max-w-[46rem]">{lead}</p>}
+<section aria-labelledby={headingId} class="wrap grid gap-x-6 gap-y-5 border-b border-rule py-12 lg:grid-cols-12">
+  <div class="lg:col-span-4">
+    {mark && <p class="meta mb-3">{mark}</p>}
+    <h2 id={headingId} class="text-[clamp(1.875rem,1.5rem+1.2vw,2.75rem)]">{title}</h2>
+  </div>
+  <div class="min-w-0 lg:col-span-8">
+    {lead && <p class="mb-5 max-w-[40rem]">{lead}</p>}
     <slot />
   </div>
 </section>

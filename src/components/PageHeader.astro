@@ -1,10 +1,13 @@
 ---
-interface Props { title: string; lede?: string }
-const { title, lede } = Astro.props;
+// Page title: mono index on the left, serif heading and lede, an illustration slot on the right.
+interface Props { title: string; lede?: string; index?: string }
+const { title, lede, index } = Astro.props;
 ---
-<header class="bg-[radial-gradient(60rem_20rem_at_50%_-4rem,var(--color-accent-low),transparent)]">
-  <div class="wrap pt-16 pb-10 text-center">
-    <h1 class="text-4xl sm:text-5xl">{title}</h1>
-    {lede && <p class="mx-auto mt-4 max-w-[42rem] text-lg text-mute">{lede}</p>}
+<header class="wrap grid gap-x-6 gap-y-8 border-b border-rule pt-14 pb-12 sm:pt-20 lg:grid-cols-12">
+  <div class="lg:col-span-7">
+    {index && <p class="meta mb-6">{index}</p>}
+    <h1>{title}</h1>
+    {lede && <p class="mt-6 max-w-[36rem] text-lg text-fg">{lede}</p>}
   </div>
+  {Astro.slots.has('default') && <div class="self-end lg:col-span-4 lg:col-start-9"><slot /></div>}
 </header>

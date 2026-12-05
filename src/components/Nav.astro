@@ -3,39 +3,49 @@ import { DOCS, SEARCH, SITE } from '../data/site';
 import { repo } from '../data/kiln';
 import Wordmark from './Wordmark.astro';
 
-const site = [
-  { path: '/', href: `${SITE}/`, label: 'Home' },
-  { path: '/download', href: `${SITE}/download`, label: 'Download' },
-  { path: '/search', href: SEARCH, label: 'Profiles' },
+const primary = [
   { path: '/about', href: `${SITE}/about`, label: 'About' },
+  { path: '/search', href: SEARCH, label: 'Profiles' },
+  { path: '/download', href: `${SITE}/download`, label: 'Download' },
 ];
-const docs: { path?: string; href: string; label: string }[] = [
+const secondary: { path?: string; href: string; label: string }[] = [
+  { path: '/updates', href: `${SITE}/updates`, label: 'Updates' },
   { href: `${DOCS}/`, label: 'Documentation' },
   { href: `${DOCS}/status/`, label: 'Status' },
   { href: repo, label: 'GitHub' },
 ];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const current = (p?: string) => p !== undefined && (p === '/' ? path === '/' : path === p || path.startsWith(p + '/'));
-const item = 'block rounded-full px-3.5 py-1.5 text-fg no-underline hover:bg-well hover:text-heading aria-[current=page]:text-heading aria-[current=page]:font-medium';
+const current = (p?: string) => p !== undefined && ( path === p || path.startsWith(p + '/'));
+const item = 'group flex gap-2 py-1 text-heading no-underline hover:text-accent aria-[current=page]:text-accent';
+const label = 'bg-[linear-gradient(currentColor,currentColor)] bg-[length:0_1px] bg-bottom-left bg-no-repeat transition-[background-size] duration-200 ease-out group-hover:bg-[length:100%_1px] group-aria-[current=page]:bg-[length:100%_1px]';
 ---
-<header class="sticky top-0 z-40 border-b border-rule/70 bg-page/80 backdrop-blur-md">
-  <nav class="wrap flex flex-wrap items-center gap-2 py-3 sm:flex-nowrap" aria-label="Main">
-    <a href={`${SITE}/`} class="mr-4 text-accent hover:text-accent" aria-label="Kiln Linux, home"><Wordmark /></a>
+<header class="border-b border-rule">
+  <nav class="wrap flex items-center gap-x-8 py-4 font-mono text-[0.8125rem] lg:grid lg:grid-cols-12 lg:gap-x-6" aria-label="Main">
+    <a href={`${SITE}/`} class="text-accent hover:text-accent lg:col-span-3" aria-label="Kiln Linux, home"><Wordmark /></a>
+    <p class="meta hidden xl:col-span-2 xl:block">Linux distribution<br />Arch-based, x86_64</p>
 
-    <ul class="hidden flex-1 text-[0.9375rem] sm:flex">
-      {site.filter((l) => l.path !== '/download').map(({ path: p, href, label }) => <li><a href={href} class={item} aria-current={current(p) ? 'page' : undefined}>{label}</a></li>)}
-      {docs.map(({ href, label }) => <li><a href={href} class={item}>{label}</a></li>)}
+    <ol class="hidden gap-x-6 lg:col-span-5 lg:flex xl:col-span-3">
+      {primary.map(({ path: p, href, label: l }, i) => (
+        <li><a href={href} class={item} aria-current={current(p) ? 'page' : undefined}><span class="text-mute">0{i + 1}</span><span class={label}>{l}</span></a></li>
+      ))}
+    </ol>
+    <ul class="hidden justify-end gap-x-5 lg:col-span-4 lg:flex">
+      {secondary.map(({ path: p, href, label: l }) => <li><a href={href} class={item} aria-current={current(p) ? 'page' : undefined}><span><span class="text-mute">/</span><span class={label}>{l}</span></span></a></li>)}
     </ul>
-    <a href={`${SITE}/download`} class="btn-primary hidden py-1.5 text-[0.9375rem] sm:inline-flex" aria-current={current('/download') ? 'page' : undefined}>Download</a>
 
     <!-- No-JS mobile menu. -->
-    <details class="ml-auto sm:hidden">
-      <summary class="cursor-pointer list-none rounded-full border border-rule-2 px-3.5 py-1 text-sm text-heading [&::-webkit-details-marker]:hidden">Menu</summary>
-      <ul class="absolute inset-x-0 top-full border-b border-rule bg-page py-2 shadow-sm">
-        {[...site, ...docs].map((l) => (
-          <li class="wrap"><a href={l.href} class={item} aria-current={current(l.path) ? 'page' : undefined}>{l.label}</a></li>
-        ))}
-      </ul>
+    <details class="group/menu ml-auto lg:hidden">
+      <summary class="flex min-h-11 cursor-pointer list-none items-center text-heading [&::-webkit-details-marker]:hidden">
+        <span class="group-open/menu:hidden">Menu +</span><span class="hidden group-open/menu:inline">Close ×</span>
+      </summary>
+      <div class="absolute inset-x-0 top-[4.25rem] z-40 border-y border-rule bg-page">
+        <ol class="wrap divide-y divide-rule">
+          {primary.map(({ path: p, href, label: l }, i) => (
+            <li><a href={href} class={`${item} py-3 text-base`} aria-current={current(p) ? 'page' : undefined}><span class="text-mute">0{i + 1}</span>{l}</a></li>
+          ))}
+          {secondary.map(({ path: p, href, label: l }) => <li><a href={href} class={`${item} py-3 text-base`} aria-current={current(p) ? 'page' : undefined}><span class="text-mute">/</span>{l}</a></li>)}
+        </ol>
+      </div>
     </details>
   </nav>
 </header>

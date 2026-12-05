@@ -4,17 +4,20 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Section from '../components/Section.astro';
 import CodeBlock from '../components/CodeBlock.astro';
+import Blocks from '../components/art/Blocks.astro';
 import { archPackage, profiles } from '../data/kiln';
 ---
 <Base title="Profiles" canonical="https://search.kilnlinux.org/search" description="The package profiles Kiln Linux ships, and the Arch packages each one installs.">
   <PageHeader
+    index="02 / Profiles"
     title="Profiles"
     lede="Kiln installs packages from the official Arch Linux repositories. A profile is a named list of them; kiln applies it with pacman."
-  />
+  >
+    <Blocks />
+  </PageHeader>
 
-  <Section title="Usage">
+  <Section mark="Usage" title="kiln on an installed system" id="usage">
     <CodeBlock
-      class="max-w-[46rem]"
       caption="Installed system"
       lines={[
         { in: 'kiln profile list' },
@@ -30,9 +33,9 @@ import { archPackage, profiles } from '../data/kiln';
     </p>
   </Section>
 
-  {profiles.map((p) => (
-    <Section title={p.name} id={p.name} lead={p.description}>
-      <ul class="flex flex-wrap gap-x-6 gap-y-1 font-mono">
+  {profiles.map((p, i) => (
+    <Section mark={`${String(i + 1).padStart(2, '0')} / ${p.packages.length} packages`} title={p.name} id={p.name} lead={p.description}>
+      <ul class="flex flex-wrap gap-x-6 gap-y-1 font-mono text-sm">
         {p.packages.map((name) => <li><a href={archPackage(name)} class="link">{name}</a></li>)}
       </ul>
     </Section>
