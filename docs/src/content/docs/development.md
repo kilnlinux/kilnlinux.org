@@ -13,7 +13,9 @@ Kiln is Arch Linux plus four pieces: an archiso profile for the live ISO, an ins
 | `packages/kiln/` | the `kiln` CLI, in Rust |
 | `packages/kiln-install/kiln-install` | the installer, in bash with `dialog` |
 | `packages/twmx/` | the twmx `PKGBUILD` and Kiln's `config.h` |
-| `profiles/` | `core`, seven desktops, `developer`, `audio` |
+| `packages/kiln-center/` | the Control Center (C, GTK 3), a submodule of [control-center](https://github.com/kilnlinux/control-center) |
+| `packages/kiln-branding/` | the logo icon, wallpaper and login screen look |
+| `profiles/` | `core`, seven desktops, `apps`, `audio`, `developer` |
 | `configs/` | the home skeleton that ends up in `/etc/skel` |
 | `scripts/` | `build.sh`, `test.sh`, `qemu.sh` |
 | `tests/qemu/` | the end-to-end install test |
@@ -27,11 +29,11 @@ Kiln is Arch Linux plus four pieces: an archiso profile for the live ISO, an ins
 
 1. It checks for the build tools.
 2. `cargo build --release` builds `kiln`.
-3. makepkg builds every `packages/*/PKGBUILD` (today, twmx) and `repo-add` puts the results in `build/repo`, a pacman repository named `[kiln]`.
+3. makepkg builds every `packages/*/PKGBUILD` (kiln-updates, kiln-branding, kiln-center, kiln and twmx) and `repo-add` puts the results in `build/repo`, a pacman repository named `[kiln]`.
 4. It copies the profile to `build/profile` and adds `kiln`, `kiln-install`, the profiles, the `[kiln]` repository and the home skeleton to its `airootfs/`.
 5. It runs `mkarchiso` on the copy.
 
-archiso runs pacstrap and its file operations inside a user namespace (`unshare --map-auto --map-root-user`). There your user acts as root, and your subordinate IDs stand in for the other users. That's why `make iso` needs no root, and why your own account can't delete the files in `build/work`.
+archiso runs pacstrap and its file operations inside a user namespace (`unshare --map-auto --map-root-user`). There your user acts as root, and your subordinate IDs stand in for the other users. So `make iso` needs no root, and your own account can't delete the files in `build/work`.
 
 ### The live ISO
 

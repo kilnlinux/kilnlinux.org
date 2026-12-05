@@ -43,16 +43,17 @@ kiln doesn't run `pacman -Sy`. If `apply` reports a package missing from the rep
 
 | Profile | Packages |
 | --- | --- |
-| `core` | networkmanager, sudo, nano, less, man-db, fastfetch |
-| `twmx` | twmx, xorg-server, xorg-xinit, xorg-xrdb, xorg-xsetroot, xorg-xrandr, xterm, dmenu, dunst, ttf-dejavu |
-| `i3` | i3-wm, i3status, i3lock, the same X11 packages, xterm, dmenu, dunst, ttf-dejavu |
-| `sway` | sway, swaybg, swaylock, foot, fuzzel, mako, ttf-dejavu |
-| `hyprland` | hyprland, xdg-desktop-portal-hyprland, kitty, wofi, mako, polkit, ttf-dejavu |
-| `xfce` | xfce4-session, xfwm4, xfce4-panel, xfdesktop, xfce4-settings, xfce4-terminal, thunar, xorg-server, lightdm, lightdm-gtk-greeter, ttf-dejavu |
-| `plasma` | plasma-desktop, sddm, konsole, dolphin, plasma-nm, kscreen, noto-fonts |
+| `core` | networkmanager, sudo, nano, less, man-db, zram-generator, kiln-branding |
+| `xfce` | xfce4-session, xfwm4, xfce4-panel, xfdesktop, xfce4-settings, xfce4-terminal, thunar, gvfs, network-manager-applet, xfce4-pulseaudio-plugin, pavucontrol, xfce4-power-manager, xfce4-notifyd, xfce4-screenshooter, ristretto, mousepad, xfce4-appfinder, xfce4-whiskermenu-plugin, papirus-icon-theme, kiln-center, polkit-gnome, xorg-server, lightdm, lightdm-gtk-greeter, ttf-dejavu |
+| `plasma` | plasma-desktop, sddm, konsole, dolphin, plasma-nm, kscreen, plasma-pa, ark, gwenview, okular, spectacle, noto-fonts |
 | `gnome` | gnome-shell, gdm, gnome-control-center, gnome-console, nautilus, xdg-desktop-portal-gnome |
-| `developer` | git, base-devel, gdb |
+| `twmx` | twmx, xorg-server, xorg-xinit, xorg-xrdb, xorg-xsetroot, xorg-xrandr, xorg-xprop, xterm, dmenu, dunst, polybar, i3lock, maim, ttf-dejavu |
+| `i3` | i3-wm, i3status, i3lock, maim, xorg-server, xorg-xinit, xorg-xrdb, xorg-xsetroot, xorg-xrandr, xterm, dmenu, dunst, ttf-dejavu |
+| `sway` | sway, swaybg, swaylock, foot, fuzzel, mako, grim, slurp, ttf-dejavu |
+| `hyprland` | hyprland, xdg-desktop-portal-hyprland, waybar, foot, fuzzel, mako, swaylock, grim, slurp, polkit, pipewire, pipewire-pulse, pipewire-alsa, wireplumber, ttf-dejavu |
+| `apps` | firefox, libreoffice-fresh, vlc, vlc-plugins-all |
 | `audio` | pipewire, pipewire-pulse, pipewire-alsa, wireplumber |
+| `developer` | git, base-devel, gdb |
 
 The installer applies `core`, your desktop, then your extras. [Desktops](../desktops/) explains how to switch desktops later.
 
@@ -79,7 +80,7 @@ kiln checks every profile when it loads it:
 - Unknown keys are errors, so a typo like `[pakages]` stops with an error.
 - If a package isn't in any repository, `apply` stops before it changes anything.
 
-`official` covers every repository in `/etc/pacman.conf`: Arch's, plus `[kiln]`, the local repository that holds twmx. kiln doesn't install from the AUR.
+`official` covers every repository in `/etc/pacman.conf`: Arch's, plus `[kiln]`, the local repository that holds kiln, the Control Center, Kiln's branding and twmx. kiln doesn't install from the AUR.
 
 kiln looks for `<name>.toml` in `~/.config/kiln/profiles`, then `/etc/kiln/profiles`, then `/usr/share/kiln/profiles`, and uses the first it finds. Your copy of a shipped profile overrides Kiln's. Under `sudo`, `~` means your home, the one you ran sudo from. An argument containing `/` or ending in `.toml` is a path to a file.
 

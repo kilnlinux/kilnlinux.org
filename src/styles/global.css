@@ -10,7 +10,7 @@
     font-size: 16px;
     line-height: 1.6;
   }
-  h1, h2, h3 { color: var(--color-heading); font-weight: 500; line-height: 1.2; }
+  h1, h2, h3 { color: var(--color-heading); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
   a { color: var(--color-accent); }
   a:hover { color: var(--color-heading); }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
@@ -23,10 +23,21 @@
 /* Secondary text: captions, table heads. */
 @utility label { @apply text-sm text-mute; }
 
+/* Button base; .btn-primary and .btn-ghost add colour. */
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-medium no-underline transition-colors; }
+
 @utility link { @apply text-accent hover:text-heading hover:underline; }
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-[72rem] px-5 sm:px-8; }
+
+  /* Buttons. */
+  .btn-primary { @apply btn bg-accent text-white shadow-sm hover:bg-accent-2 hover:text-white; }
+  .btn-ghost { @apply btn border border-rule-2 bg-page text-heading hover:border-heading hover:text-heading; }
+
+  /* Rounded surface for grouped content. */
+  .card { @apply rounded-xl border border-rule bg-page p-6 shadow-[0_1px_2px_rgb(0_0_0/0.04)]; }
+  .pill { @apply inline-flex items-center gap-2 rounded-full bg-accent-low px-3 py-1 text-sm font-medium text-accent-2; }
 
   /* Key/value sheet. */
   .sheet { @apply border-t border-rule text-sm; }

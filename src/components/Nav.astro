@@ -16,25 +16,24 @@ const docs: { path?: string; href: string; label: string }[] = [
 ];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const current = (p?: string) => p !== undefined && (p === '/' ? path === '/' : path === p || path.startsWith(p + '/'));
-const item = 'block px-4 py-3.5 text-white no-underline hover:bg-black/60 hover:text-white aria-[current=page]:bg-black/25';
+const item = 'block rounded-full px-3.5 py-1.5 text-fg no-underline hover:bg-well hover:text-heading aria-[current=page]:text-heading aria-[current=page]:font-medium';
 ---
-<header class="sticky top-0 z-40 bg-accent text-white">
-  <nav class="wrap flex flex-wrap items-center sm:flex-nowrap" aria-label="Main">
-    <a href={`${SITE}/`} class="mr-4 py-3 text-white hover:text-white" aria-label="Kiln Linux, home"><Wordmark /></a>
+<header class="sticky top-0 z-40 border-b border-rule/70 bg-page/80 backdrop-blur-md">
+  <nav class="wrap flex flex-wrap items-center gap-2 py-3 sm:flex-nowrap" aria-label="Main">
+    <a href={`${SITE}/`} class="mr-4 text-accent hover:text-accent" aria-label="Kiln Linux, home"><Wordmark /></a>
 
-    <ul class="hidden flex-1 sm:flex">
-      {site.map(({ path: p, href, label }) => <li><a href={href} class={item} aria-current={current(p) ? 'page' : undefined}>{label}</a></li>)}
-    </ul>
-    <ul class="hidden sm:flex">
+    <ul class="hidden flex-1 text-[0.9375rem] sm:flex">
+      {site.filter((l) => l.path !== '/download').map(({ path: p, href, label }) => <li><a href={href} class={item} aria-current={current(p) ? 'page' : undefined}>{label}</a></li>)}
       {docs.map(({ href, label }) => <li><a href={href} class={item}>{label}</a></li>)}
     </ul>
+    <a href={`${SITE}/download`} class="btn-primary hidden py-1.5 text-[0.9375rem] sm:inline-flex" aria-current={current('/download') ? 'page' : undefined}>Download</a>
 
     <!-- No-JS mobile menu. -->
     <details class="ml-auto sm:hidden">
-      <summary class="cursor-pointer list-none rounded-sm border border-white/50 px-3 py-1 text-sm [&::-webkit-details-marker]:hidden">Menu</summary>
-      <ul class="absolute inset-x-0 top-full border-t border-white/20 bg-accent">
+      <summary class="cursor-pointer list-none rounded-full border border-rule-2 px-3.5 py-1 text-sm text-heading [&::-webkit-details-marker]:hidden">Menu</summary>
+      <ul class="absolute inset-x-0 top-full border-b border-rule bg-page py-2 shadow-sm">
         {[...site, ...docs].map((l) => (
-          <li><a href={l.href} class:list={[item, 'wrap']} aria-current={current(l.path) ? 'page' : undefined}>{l.label}</a></li>
+          <li class="wrap"><a href={l.href} class={item} aria-current={current(l.path) ? 'page' : undefined}>{l.label}</a></li>
         ))}
       </ul>
     </details>
