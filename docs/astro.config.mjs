@@ -18,7 +18,7 @@ export default defineConfig({
       expressiveCode: {
         themes: ['github-light'],
         defaultProps: { frame: 'none' },
-        styleOverrides: { borderRadius: '4px', borderColor: '#c9c4bc', codeBackground: '#f6f4f1' },
+        styleOverrides: { borderRadius: '14px', borderColor: '#e3e0db', codeBackground: '#f6f4f1' },
       },
       customCss: ['./src/styles/docs.css'],
       components: {

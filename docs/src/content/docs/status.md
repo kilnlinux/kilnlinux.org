@@ -3,13 +3,14 @@ title: Status and roadmap
 description: What works in Kiln Linux today, what nobody has tried yet, and what's missing.
 ---
 
-Kiln Linux is young. This page separates what someone has run from what only exists in code. The test dates refer to the repository at that time. The repository's [docs/testing.md](https://github.com/kilnlinux/Kiln-Linux/blob/main/docs/testing.md) has the full record.
+Kiln Linux is in beta. Below, tested means someone ran it; written means it exists only in code. Each test ran against the repository as it stood on that date. The repository's [docs/testing.md](https://github.com/kilnlinux/Kiln-Linux/blob/main/docs/testing.md) has the full record.
 
 ## Tested and working
 
 ### Real hardware
 
-- On 2026-11-08 the live ISO booted from a USB stick on a real PC. Nobody has installed Kiln on real hardware yet.
+- On 2026-11-08 the live ISO booted from a USB stick on a real PC.
+- By 2026-11-28 a user had installed Kiln on real hardware from the ISO and reported that the installed system works. The machine and the options chosen were not recorded.
 
 ### Installs in QEMU
 
@@ -20,7 +21,8 @@ Kiln Linux is young. This page separates what someone has run from what only exi
 - **Filesystems:** ext4, and btrfs.
 - **Kernels:** `linux`, and `linux-lts` and `linux-zen` each as the only kernel.
 - **twmx, i3, Sway, Hyprland:** after a tty1 login the desktop starts, Super+Return opens its terminal, and the test checks over the serial port that `kiln list` works and the window manager and its bar are running. Sway and Hyprland ran without a GPU, on QEMU's standard VGA.
-- **XFCE, KDE Plasma, GNOME:** the install boots to LightDM, SDDM and GDM. Checked by screenshot; the test doesn't log in.
+- **XFCE** (the default): the test logs in at LightDM, opens a terminal, records memory use (503 MiB in use with a terminal and the Control Center open, in a VM with 3 GiB of RAM, on 2026-12-05), checks that zram swap is on, and opens the Control Center. Its update toast showed a real kiln release from GitHub.
+- **KDE Plasma, GNOME:** the install boots to SDDM and GDM. The test checks this by screenshot and doesn't log in.
 - **os-release:** after reinstalling the `filesystem` package, `/usr/lib/os-release` still says Kiln.
 
 ### By hand
@@ -41,7 +43,7 @@ Kiln Linux is young. This page separates what someone has run from what only exi
 ## Known limits
 
 - No Secure Boot support. Turn Secure Boot off in your firmware settings.
-- The `[kiln]` repository is copied from the ISO and isn't signed. `kiln-update.timer` checks GitHub releases daily for newer Kiln packages.
+- The installer copies the `[kiln]` repository from the ISO, and its packages aren't signed. `kiln-update.timer` checks GitHub releases daily for newer Kiln packages.
 - The installer doesn't set an X11 keyboard layout. On a non-US keyboard, run `sudo localectl set-x11-keymap <layout>` after installing.
 - Kiln hasn't measured boot time yet.
 

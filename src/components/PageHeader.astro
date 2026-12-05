@@ -2,7 +2,9 @@
 interface Props { title: string; lede?: string }
 const { title, lede } = Astro.props;
 ---
-<header class="wrap pt-10 pb-6">
-  <h1 class="border-b border-rule pb-3 text-4xl">{title}</h1>
-  {lede && <p class="mt-4 max-w-[46rem] text-lg">{lede}</p>}
+<header class="bg-[radial-gradient(60rem_20rem_at_50%_-4rem,var(--color-accent-low),transparent)]">
+  <div class="wrap pt-16 pb-10 text-center">
+    <h1 class="text-4xl sm:text-5xl">{title}</h1>
+    {lede && <p class="mx-auto mt-4 max-w-[42rem] text-lg text-mute">{lede}</p>}
+  </div>
 </header>

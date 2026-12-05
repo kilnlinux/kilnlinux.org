@@ -1,4 +1,4 @@
-/* Kiln design tokens. Light, plain and link-coloured, in the spirit of a classic distro homepage. */
+/* Kiln design tokens. Light and warm: soft surfaces, rounded cards, kiln brick for actions and links. */
 @theme {
   --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
@@ -13,9 +13,12 @@
 
   /* Brand: kiln brick. The navbar background and link colour. */
   --color-accent: #a4471f;
-  --color-accent-2: #7f3415;   /* hover on the navbar */
+  --color-accent-2: #7f3415;   /* hover on buttons */
+  --color-accent-low: #f7e6dd; /* tinted surfaces: callouts, pills */
 
   --radius-sm: 4px;
+  --radius-xl: 14px;
+  --radius-2xl: 22px;
 
   --text-code: 0.875rem;
   --text-code--line-height: 1.6;

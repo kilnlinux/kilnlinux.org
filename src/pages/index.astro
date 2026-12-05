@@ -18,98 +18,106 @@ try {
 const gh = (path: string) => `${repo}/tree/main/${path}`;
 ---
 <Base>
-  <section class="wrap grid gap-x-8 pt-8 md:grid-cols-12" aria-labelledby="title">
-    <div class="flex justify-center py-4 text-accent md:col-span-3 md:py-2">
-      <Logo size={140} class="h-auto w-24 md:w-[140px]" />
-    </div>
-    <div class="space-y-3 md:col-span-9">
-      <h1 id="title" class="text-4xl">The Kiln Linux distribution</h1>
-      <p>
-        Kiln is a minimal distribution based on <a href="https://archlinux.org">Arch Linux</a>. It uses Arch’s
-        repositories, pacman and systemd unchanged, and adds a small live ISO with a menu-driven installer, a choice of seven desktops with twmx as the default,
-        and <code>kiln</code>, a tool that keeps your package sets in readable
-        <a href={SEARCH}>profile</a> files.
+  <section class="bg-[radial-gradient(70rem_28rem_at_50%_-6rem,var(--color-accent-low),transparent)]" aria-labelledby="title">
+    <div class="wrap pt-16 pb-12 text-center sm:pt-24">
+      <span class="pill"><Logo size={14} /> Beta for x86_64</span>
+      <h1 id="title" class="mx-auto mt-6 max-w-[16ch] text-5xl sm:text-6xl">The Kiln Linux distribution</h1>
+      <p class="mx-auto mt-6 max-w-[42rem] text-lg text-mute">
+        Kiln is an everyday desktop based on <a href="https://archlinux.org">Arch Linux</a> that stays light on old
+        laptops. A fresh install gives you XFCE, Firefox, LibreOffice and VLC, and uses about 500 MiB of memory with a
+        terminal and the Control Center open. Arch’s repositories, pacman and systemd stay as they are.
       </p>
-      <p>
-        An installed Kiln system is an Arch system: run <code>pacman -Syu</code> to update it, and the
-        <a href="https://wiki.archlinux.org/">Arch wiki</a> applies as is.
-      </p>
-      <p>
-        Kiln runs on x86_64. <a href="/download/">Download the ISO</a>, or
-        <a href={`${DOCS}/development/`}>build it yourself</a> with archiso. The source is on <a href={repo}>GitHub</a>; follow the
-        <a href={`${repo}/commits/main`}>commit history</a> to see what changed.
-      </p>
-      <p>
-        Read the <a href={`${DOCS}/`}>documentation</a> to learn how Kiln fits together, or start with the
-        <a href={`${DOCS}/contributing/`}>contributing guide</a>.
-      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/download/" class="btn-primary">Download the ISO</a>
+        <a href={`${DOCS}/`} class="btn-ghost">Read the documentation</a>
+      </div>
+      <figure class="mx-auto mt-14 max-w-[56rem]">
+        <img
+          src="/images/xfce-desktop.png"
+          width="1280"
+          height="800"
+          alt="A fresh Kiln Linux install: the XFCE desktop with the Kiln wallpaper and panel, and the Control Center showing 503 MiB of memory in use"
+          class="w-full rounded-2xl border border-rule shadow-[0_24px_60px_-20px_rgb(0_0_0/0.35)]"
+        />
+        <figcaption class="mt-3 text-sm text-mute">A fresh install in a VM with 3 GiB of RAM, measured by the project’s install test.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <hr class="wrap mt-8 border-rule" />
-
-  <section class="wrap grid gap-x-8 gap-y-8 pt-8 sm:grid-cols-2 lg:grid-cols-3 [&_p+p]:mt-3 [&_h2+p]:mt-2" aria-label="Features">
-    <div>
-      <h2 class="text-2xl">Arch underneath</h2>
+  <section class="wrap pt-12" aria-labelledby="features">
+    <div class="mx-auto max-w-[42rem] text-center">
+      <h2 id="features" class="text-3xl sm:text-4xl">What Kiln adds to Arch</h2>
+      <p class="mt-4 text-mute">
+        You update with <code>pacman -Syu</code>, and the <a href="https://wiki.archlinux.org/">Arch wiki</a> applies as is.
+      </p>
+    </div>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 [&_p+p]:mt-3 [&_h2+p]:mt-2">
+    <div class="card">
+      <h2 class="text-xl">Arch underneath</h2>
       <p>Kiln replaces nothing in Arch. Packages come from the official Arch repositories through pacman.</p>
       <p>
         A pacman hook keeps Kiln’s <code>os-release</code> in place when Arch’s <code>filesystem</code> package
         upgrades. Everything else is a default you can change.
       </p>
     </div>
-    <div>
-      <h2 class="text-2xl">Live ISO</h2>
+    <div class="card">
+      <h2 class="text-xl">Control Center</h2>
       <p>
-        The ISO is built with <a href="https://gitlab.archlinux.org/archlinux/archiso">archiso</a> from a profile
-        derived from Arch’s <code>releng</code>, cut to about 50 packages. It boots on UEFI and BIOS.
+        A small native app (C and GTK 3) for the things that keep an old machine fast: which programs use your memory,
+        measured, what starts with the desktop, and how much zram compression saves.
       </p>
-      <p><code>make iso</code> builds it without root, in a user namespace.</p>
+      <p>
+        It also adds and removes software sets, checks for updates, and cleans the package cache.
+        <a href="https://github.com/kilnlinux/control-center">Source</a>.
+      </p>
     </div>
-    <div>
-      <h2 class="text-2xl">Installer</h2>
+    <div class="card">
+      <h2 class="text-xl">Installer</h2>
       <p>
         <code>kiln-install</code> is a bash script that asks every question first and changes nothing until you
         confirm. Erasing a disk needs its name typed back.
       </p>
       <p>
-        It installs with <code>pacstrap</code>, boots with systemd-boot, GRUB or Limine on UEFI or BIOS, and checks the result before it
-        reports success.
+        It installs with <code>pacstrap</code> from a live ISO that boots on UEFI and BIOS, sets up systemd-boot, GRUB
+        or Limine and compressed swap in RAM (zram), and checks the result before it reports success.
       </p>
     </div>
-    <div>
-      <h2 class="text-2xl">Profiles</h2>
+    <div class="card">
+      <h2 class="text-xl">Profiles</h2>
       <p>
         A profile is a named list of packages in a TOML file. Kiln ships {profiles.length}: {profiles.map((p, i) => <>{i > 0 && ', '}<code>{p.name}</code></>)}.
         They stack, and you can write your own.
       </p>
       <p><a href={SEARCH}>See what each profile installs</a>.</p>
     </div>
-    <div>
-      <h2 class="text-2xl">kiln</h2>
+    <div class="card">
+      <h2 class="text-xl">kiln</h2>
       <p>
         <a href={gh('packages/kiln')}>kiln</a> {kilnVersion}, written in Rust, compares a profile with the system and
         has pacman install what’s missing. pacman stays the only package database.
       </p>
       <p>
-        <code>kiln remove --purge</code> only uninstalls what kiln itself installed, never a package you added. See
+        <code>kiln remove --purge</code> only uninstalls what kiln itself installed, never a package you added, and keeps
+        anything another installed package still needs. See
         <a href={`${DOCS}/package-management/`}>package management</a>.
       </p>
     </div>
-    <div>
-      <h2 class="text-2xl">Desktops</h2>
+    <div class="card">
+      <h2 class="text-xl">Desktops</h2>
       <p>
-        The installer offers <a href="https://github.com/arcbaseproject/twmx">twmx</a> (the default), i3, Sway,
-        Hyprland, XFCE, KDE Plasma, GNOME or none.
+        XFCE is the default, with Kiln’s dark theme, Papirus icons and one panel with a start menu. The installer also
+        offers KDE Plasma, GNOME, <a href="https://github.com/arcbaseproject/twmx">twmx</a>, i3, Sway, Hyprland or none.
       </p>
-      <p>The four window managers start when you log in on tty1. XFCE, Plasma and GNOME get a login screen.</p>
+      <p>XFCE, Plasma and GNOME get a login screen. The four window managers start when you log in on tty1.</p>
+    </div>
     </div>
   </section>
 
-  <hr class="wrap mt-10 border-rule" />
-
-  <section class="wrap grid gap-x-8 gap-y-10 pt-8 lg:grid-cols-3" aria-label="Activity">
-    <div>
-      <h2 class="flex items-center gap-2 text-2xl">
+  <section class="wrap pt-20" aria-labelledby="activity">
+    <h2 id="activity" class="text-center text-3xl sm:text-4xl">From the repository</h2>
+    <div class="mt-10 grid gap-5 lg:grid-cols-3">
+    <div class="card">
+      <h2 class="flex items-center gap-2 text-xl">
         Recent commits
         <a href={`${repo}/commits/main.atom`} class="inline-flex rounded-sm bg-accent p-1 text-white hover:bg-heading hover:text-white" aria-label="Commits feed (Atom)">
           <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><circle cx="3" cy="13" r="2" /><path d="M1 6.5v2.2A6.3 6.3 0 0 1 7.3 15h2.2A8.5 8.5 0 0 0 1 6.5Zm0-4.5v2.2A10.8 10.8 0 0 1 11.8 15H14A13 13 0 0 0 1 2Z" /></svg>
@@ -123,18 +131,34 @@ const gh = (path: string) => `${repo}/tree/main/${path}`;
         <p class="mt-3 text-sm">See the <a href={`${repo}/commits/main`}>commit history on GitHub</a>.</p>
       )}
     </div>
-    <div>
-      <h2 class="text-2xl">Profiles</h2>
+    <div class="card">
+      <h2 class="text-xl">Profiles</h2>
       <ul class="mt-3 list-disc space-y-1 pl-5 text-sm marker:text-mute">
         {profiles.map((p) => <li><a href={`${SEARCH}#${p.name}`}>{p.name}</a> <span class="text-mute">{p.description}</span></li>)}
       </ul>
       <p class="mt-3 text-sm">Not done yet: {missing.join(', ')}.</p>
     </div>
-    <div>
-      <h2 class="text-2xl">kiln commands</h2>
+    <div class="card">
+      <h2 class="text-xl">kiln commands</h2>
       <ul class="mt-3 list-disc space-y-1 pl-5 text-sm marker:text-mute">
         {commands.map((c) => <li><code>kiln {c.name}</code> <span class="text-mute">{c.help.toLowerCase()}</span></li>)}
       </ul>
+    </div>
+    </div>
+  </section>
+
+  <section class="wrap pt-20" aria-labelledby="cta">
+    <div class="rounded-2xl bg-accent px-6 py-14 text-center text-white sm:px-12">
+      <h2 id="cta" class="text-3xl text-white sm:text-4xl">Try Kiln in a VM</h2>
+      <p class="mx-auto mt-4 max-w-[38rem] text-white/85">
+        Kiln runs on x86_64. Download the ISO, or <a href={`${DOCS}/development/`} class="text-white underline hover:text-white/80">build it yourself</a>
+        with archiso. Follow the <a href={`${repo}/commits/main`} class="text-white underline hover:text-white/80">commit history</a> or start with the
+        <a href={`${DOCS}/contributing/`} class="text-white underline hover:text-white/80">contributing guide</a>.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/download/" class="btn bg-white text-accent-2 hover:bg-accent-low hover:text-accent-2">Download the ISO</a>
+        <a href={repo} class="btn border border-white/50 text-white hover:border-white hover:text-white">Source on GitHub</a>
+      </div>
     </div>
   </section>
 </Base>

@@ -10,14 +10,15 @@ const facts = [
   ['Profiles', `kiln ${kilnVersion}`],
   ['Init', 'systemd'],
   ['Boot', 'systemd-boot, GRUB or Limine; UEFI and BIOS'],
-  ['Desktop', 'twmx by default; i3, Sway, Hyprland, XFCE, KDE Plasma, GNOME or none'],
+  ['Desktop', 'XFCE by default; KDE Plasma, GNOME, twmx, i3, Sway, Hyprland or none'],
+  ['Apps', 'Firefox, LibreOffice, VLC and the Kiln Control Center'],
   ['License', 'MIT'],
 ];
 ---
 <Base title="About" description="The goals and design of Kiln Linux, a minimal distribution based on Arch Linux.">
   <PageHeader
     title="About Kiln Linux"
-    lede="Kiln is Arch Linux plus four things: a live ISO profile, an installer, a set of package profiles, and the kiln tool that applies them."
+    lede="Kiln is Arch Linux set up as an everyday desktop that stays light on old laptops: a live ISO, an installer, XFCE with Kiln's look, the Control Center, and the kiln tool for package profiles."
   />
 
   <div class="wrap">
@@ -52,15 +53,16 @@ const facts = [
           <code>pacman -Syu</code>, as on any Arch system.
         </p>
         <p>
-          <strong>The installer shows its work.</strong> <code>kiln-install</code> is a bash script calling
+          <strong>You can read the installer.</strong> <code>kiln-install</code> is a bash script that calls
           <code>sfdisk</code>, <code>pacstrap</code>, <code>genfstab</code>, <code>arch-chroot</code> and
-          <code>bootctl</code> directly, so you can read what it does.
+          <code>bootctl</code> itself, with no wrapper library in between.
         </p>
 
         <h2>Status</h2>
         <p>
           Kiln is in beta. Unattended installs pass in QEMU on UEFI and BIOS, with every boot loader, LUKS2, ext4 and
-          btrfs, and every desktop. The live ISO has booted on a real PC, but nobody has installed on real hardware yet.
+          btrfs, and every desktop; the XFCE test also logs in and opens the Control Center. Kiln has been installed on
+          one real machine and works there.
           The <a href={`${DOCS}/status/`}>status page</a> lists what works.
         </p>
 

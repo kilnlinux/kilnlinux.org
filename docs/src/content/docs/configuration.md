@@ -15,12 +15,13 @@ Kiln uses systemd; `systemctl` manages services. The installer turns on:
 | `systemd-timesyncd` | clock sync. Arch leaves it off by default |
 | `systemd-boot-update` | updates the boot loader after systemd upgrades |
 | `lightdm`, `sddm` or `gdm` | only if you chose XFCE, KDE Plasma or GNOME |
+| zram swap | compressed swap in RAM: half of RAM, at most 4 GiB, zstd. Set in `/etc/systemd/zram-generator.conf` |
 
-Nothing from Kiln runs in the background. `kiln` runs only when you call it.
+`kiln` runs only when you call it. The one Kiln job in the background is `kiln-update.timer`, which checks once a day for newer `[kiln]` packages.
 
 ## Network
 
-Connect with `nmtui`, a text menu, or `nmcli`. The live ISO uses systemd-networkd and iwd instead, which is why the installer's Network item opens `iwctl`.
+Connect with `nmtui`, a text menu, or `nmcli`. The live ISO uses systemd-networkd and iwd instead, so the installer's Network item opens `iwctl`.
 
 ## Accounts
 
@@ -49,12 +50,13 @@ The installer copies Kiln's defaults into `/etc/skel`, and `useradd -m` copies `
 | `~/.bash_profile` | Arch's default, plus the lines that start a window manager on tty1 |
 | `~/.config/dunst/dunstrc` | notifications for twmx and i3 |
 | `~/.config/sway`, `foot`, `fuzzel`, `mako` | the Sway desktop |
+| `~/.config/xfce4` | the XFCE look: theme, icons, panel, wallpaper |
 
 To give an existing user the defaults without overwriting their files: `cp -rn /etc/skel/. ~/`.
 
 ## Boot loader
 
-The installer sets up systemd-boot (the default on UEFI), GRUB (the default on BIOS) or Limine. The EFI system partition is mounted at `/boot`. systemd-boot's files:
+The installer sets up systemd-boot (the default on UEFI), GRUB (the default on BIOS) or Limine. It mounts the EFI system partition at `/boot`. systemd-boot's files:
 
 - `/boot/loader/loader.conf`: the default entry, a 3-second menu, and the entry editor turned off.
 - `/boot/loader/entries/kiln.conf`: the kernel, the initramfs and `root=UUID=…`.
@@ -79,4 +81,4 @@ SigLevel = Optional TrustAll
 Server = file:///usr/share/kiln/repo
 ```
 
-It holds packages Kiln builds itself; today that's twmx. The repository is a local, root-owned directory copied from the ISO, and its packages aren't signed. `kiln-update.timer` checks GitHub releases daily for newer `[kiln]` packages, and a user timer builds twmx updates into `~/.local/bin`. If you don't use twmx, you can delete the block.
+It holds packages Kiln builds itself: kiln, kiln-updates, kiln-branding, the Control Center and twmx. The repository is a local, root-owned directory copied from the ISO, and its packages aren't signed. `kiln-update.timer` checks GitHub releases daily for newer `[kiln]` packages and installs them, and a user timer builds twmx updates into `~/.local/bin`. Keep the block: kiln and the Control Center come from it.

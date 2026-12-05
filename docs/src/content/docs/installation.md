@@ -3,7 +3,7 @@ title: Installation
 description: Build the Kiln Linux ISO, boot it in QEMU or from USB, and install with kiln-install.
 ---
 
-Download the beta ISO from [kilnlinux.org/download](https://kilnlinux.org/download), or build one on an x86_64 Arch Linux machine. The build downloads about 500 MiB of packages and took under five minutes on the machine Kiln is developed on.
+Download the beta ISO from [kilnlinux.org/download](https://kilnlinux.org/download), or build one on an x86_64 Arch Linux machine. The build downloads about 500 MiB of packages and took under five minutes on the Kiln developer's machine.
 
 ## Build the ISO
 
@@ -53,14 +53,14 @@ The installer opens on a main menu. Each line shows a setting and its current va
 | Item | What you set |
 | --- | --- |
 | Keyboard | the console keyboard layout; the installer loads it right away |
-| Network | shows whether you're online. Ethernet connects by itself; for Wi-Fi it opens `iwctl` |
+| Network | shows whether you're online. Ethernet connects by itself. Offline, it offers a wired retry (DHCP), Wi-Fi through `iwctl`, or a shell |
 | Hostname | the computer's name; `kiln` by default |
 | Locale | language and character set; `en_US.UTF-8` by default |
 | Timezone | a region, then a city; `UTC` by default |
 | Root | lock the root account (default) or give it a password |
 | User account | your login name and password. You get sudo |
-| Desktop | twmx (default), i3, Sway, Hyprland, XFCE, KDE Plasma, GNOME, or none. See [Desktops](../desktops/) |
-| Extras | PipeWire audio, and developer tools (git, base-devel, gdb) |
+| Desktop | XFCE (default), KDE Plasma, GNOME, twmx, i3, Sway, Hyprland, or none. See [Desktops](../desktops/) |
+| Extras | PipeWire audio and apps (Firefox, LibreOffice, VLC), both on by default; developer tools (git, base-devel, gdb) |
 | Kernel | one or more of `linux` (default), `linux-lts`, `linux-zen` and `linux-hardened`. The first boots by default; each other one gets its own boot menu entry |
 | Disk | the target disk, how to partition it, ext4 or btrfs, and optional LUKS2 encryption of root (you type the passphrase at every boot) |
 | Boot loader | systemd-boot (UEFI only; the default there), GRUB (the default on BIOS) or Limine |
@@ -72,7 +72,7 @@ The disk list leaves out the USB stick or CD you booted from, and the installer 
 - **Erase the whole disk.** The installer creates a GPT table with a 1 GiB EFI system partition and gives the rest to the root filesystem. On BIOS it first adds a 1 MiB BIOS boot partition for the boot loader.
 - **Edit partitions with cfdisk.** You partition the disk yourself, then pick the EFI system partition and the root partition from a list. The installer formats root. For the EFI partition you choose: format it, or keep it to share with another system.
 
-The EFI partition gets mounted at `/boot` and holds the kernel, so give it 512 MiB or more.
+The installer mounts the EFI partition at `/boot`, where it holds the kernel, so give it 512 MiB or more.
 
 ### Install
 
@@ -99,8 +99,8 @@ Output scrolls in a box and goes to `/tmp/kiln-install.log`. If any command fail
 DISK=/dev/vda
 SCHEME=auto            # auto erases DISK; manual uses ESP= and ROOT= as given
 FS=ext4                # or btrfs
-DESKTOP=twmx           # twmx i3 sway hyprland xfce plasma gnome none
-EXTRAS=(audio)         # audio developer
+DESKTOP=xfce           # xfce plasma gnome twmx i3 sway hyprland none
+EXTRAS=(audio apps)    # audio apps developer
 HOSTNAME_NEW=kiln
 USER_NAME=me
 USER_PW='change me'
@@ -118,8 +118,8 @@ The file holds passwords in plain text, so delete it afterwards. The `make e2e` 
 
 Remove the install medium and reboot. Log in on tty1 with the user you created.
 
+- **XFCE, KDE Plasma, GNOME**: you log in on the graphical login screen. On XFCE, the Control Center is in the start menu under Settings.
 - **twmx, i3, Sway, Hyprland**: the desktop starts when you log in on tty1. If it doesn't, run `startx` (twmx, i3), `sway` or `Hyprland`.
-- **XFCE, KDE Plasma, GNOME**: you log in on the graphical login screen.
 
 Then:
 

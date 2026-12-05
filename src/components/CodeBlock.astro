@@ -4,7 +4,7 @@ export type Line = { in: string } | { out: string };
 interface Props { caption?: string; note?: string; lines?: Line[]; code?: string; class?: string }
 const { caption, note, lines, code, class: cls } = Astro.props;
 ---
-<figure class:list={['rounded-sm border border-rule-2 bg-well', cls]}>
+<figure class:list={['overflow-hidden rounded-xl border border-rule bg-well', cls]}>
   {caption && (
     <figcaption class="flex items-baseline justify-between gap-4 border-b border-rule px-4 py-2 font-mono text-xs">
       <span class="text-heading">{caption}</span>

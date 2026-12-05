@@ -1,21 +1,27 @@
 ---
 title: Desktops
-description: The seven desktops the installer offers, twmx keys, and switching desktops later.
+description: The seven desktops the installer offers, the XFCE default, twmx keys, and switching desktops later.
 ---
 
 Each desktop is a kiln profile: a list of packages in `/usr/share/kiln/profiles/<name>.toml`. The installer applies the one you pick on top of `core`. You can add another later with `sudo kiln apply <name>`, and several can sit side by side.
 
 | Desktop | Profile | Session | Starts with | Kiln's own config |
 | --- | --- | --- | --- | --- |
-| **twmx** (default) | `twmx` | X11, tiling | a login on tty1 | colors, xterm, dmenu, dunst |
+| **XFCE** (default) | `xfce` | X11 | the LightDM login screen | dark theme, Papirus icons, panel, wallpaper, login screen |
+| KDE Plasma | `plasma` | Wayland | the SDDM login screen | none |
+| GNOME | `gnome` | Wayland | the GDM login screen | none |
+| twmx | `twmx` | X11, tiling | a login on tty1 | colors, xterm, dmenu, dunst |
 | i3 | `i3` | X11, tiling | a login on tty1 | xterm and dunst; i3 uses its package defaults |
 | Sway | `sway` | Wayland, tiling | a login on tty1 | sway, foot, fuzzel, mako |
 | Hyprland | `hyprland` | Wayland, tiling | a login on tty1 | none; package defaults |
-| XFCE | `xfce` | X11 | the LightDM login screen | none |
-| KDE Plasma | `plasma` | Wayland | the SDDM login screen | none |
-| GNOME | `gnome` | Wayland | the GDM login screen | none |
 
 Kiln keeps the desktop profiles small. GNOME, for example, gets the shell, GDM, Settings, Console and Files, without GNOME's full app collection. `kiln profile show <name>` lists any profile's packages.
+
+## XFCE
+
+XFCE is the default because it is a full desktop that stays light: a fresh install uses about 500 MiB of memory with a terminal and the Control Center open. Kiln gives it a dark look (Adwaita-dark, Papirus-Dark icons), one panel at the bottom with a start menu, the Kiln wallpaper and a matching login screen. These defaults live in `~/.config/xfce4`, so XFCE's Settings Manager changes them like any other setting.
+
+The XFCE profile adds what a laptop needs: Wi-Fi, volume, battery and notification applets, a screenshot tool, an image viewer, a text editor, Alt+F2 to run a program, and the **Control Center**. The Control Center shows which programs use your memory, lets you turn off programs that start with the desktop, adds and removes kiln profiles, checks for updates and cleans the package cache. It asks for your password through polkit for anything that changes the system.
 
 ## twmx
 
@@ -70,7 +76,15 @@ Running `twmx` or `i3` by itself on a console fails with `cannot open display`. 
 
 ## Switching desktops later
 
-Apply the new profile, change how it starts, then remove the old one. From twmx to Sway:
+Apply the new profile, change how it starts, then remove the old one. From XFCE to KDE Plasma, both with a login screen:
+
+```sh
+sudo kiln apply plasma
+sudo systemctl disable lightdm && sudo systemctl enable sddm
+sudo kiln remove xfce --purge
+```
+
+From twmx to Sway:
 
 ```sh
 sudo kiln apply sway
@@ -89,4 +103,4 @@ sudo kiln remove twmx --purge
 
 `--purge` uninstalls only the packages kiln installed for that profile and that no other active profile lists. Skip it to keep the old desktop installed. kiln never enables or disables services, so the `systemctl` step stays with you.
 
-Sway's config files land in `/etc/skel` on every install, so new users get them whichever desktop the installer set up. An existing user copies them with `cp -rn /etc/skel/.config/. ~/.config/`.
+The installer puts Sway's config files in `/etc/skel` on every install, so new users get them whichever desktop the installer set up. An existing user copies them with `cp -rn /etc/skel/.config/. ~/.config/`.
