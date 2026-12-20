@@ -1,0 +1,169 @@
+---
+import Logo from '../brand/Logo.astro';
+import { configuredLinks, nav, site } from '../../config/site';
+const labels: Record<string, string> = {
+  github: 'GitHub',
+  discussions: 'Discussions',
+  issues: 'Bug reports',
+  discord: 'Discord',
+  matrix: 'Matrix',
+  mastodon: 'Mastodon',
+  contributing: 'Contributing',
+};
+---
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/" aria-label={`${site.name} home`} class="inline-block">
+          <Logo wordmark class="h-10 w-auto" />
+        </a>
+        <p class="prose-k mt-6 max-w-[34ch] text-sm">
+          An independent Arch-based distribution in development. Target: {site.targetYear}. Not affiliated
+          with Arch Linux or KDE.
+        </p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="label mb-4">Site</p>
+        <ul class="foot-list">
+          {nav.map((n) => (
+            <li>
+              <a class="link" href={n.href}>
+                {n.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a class="link" href="/about">
+              About
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <div>
+        <p class="label mb-4">Community</p>
+        {configuredLinks.length ? (
+          <ul class="foot-list">
+            {configuredLinks.map(([k, url]) => (
+              <li>
+                <a class="link" href={url} rel="noopener">
+                  {labels[k]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="text-sm text-muted">Public channels open with the first public builds.</p>
+        )}
+      </div>
+      <div>
+        <p class="label mb-4">Preferences</p>
+        <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">
+          <span class="knob" aria-hidden="true"></span>
+          <span>Reduce motion</span>
+        </button>
+      </div>
+    </div>
+    <div class="rule mt-16"></div>
+    <div class="foot-base">
+      <p class="label">© {new Date().getFullYear()} Kiln Linux project</p>
+      <p class="label">
+        Mars imagery:{' '}
+        <a class="link" href="/about#credits">
+          NASA/JPL-Caltech/MSSS
+        </a>
+      </p>
+      <p class="label">Gale Crater · 4.59°S 137.44°E</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
+  if (btn) {
+    const root = document.documentElement;
+    const sync = () => btn.setAttribute('aria-pressed', String(root.dataset.motion === 'reduce'));
+    sync();
+    btn.addEventListener('click', () => {
+      const reduce = root.dataset.motion !== 'reduce';
+      if (reduce) root.dataset.motion = 'reduce';
+      else delete root.dataset.motion;
+      try {
+        localStorage.setItem('kiln-motion', reduce ? 'reduce' : 'full');
+      } catch {
+        /* storage unavailable: keep defaults */
+      }
+      sync();
+      window.dispatchEvent(new CustomEvent('kiln:motion', { detail: { reduce } }));
+    });
+  }
+</script>
+
+<style>
+  .foot {
+    position: relative;
+    z-index: 2;
+    background: var(--color-obsidian);
+    border-top: 1px solid var(--color-line);
+    padding: 5rem 0 calc(2rem + env(safe-area-inset-bottom));
+  }
+  .foot-grid {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+  }
+  .foot-list {
+    display: grid;
+    gap: 0.55rem;
+    font-size: 0.9rem;
+  }
+  .foot-base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.5rem;
+  }
+  .motion-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    min-height: 44px;
+  }
+  .knob {
+    width: 2.25rem;
+    height: 1.25rem;
+    border: 1px solid rgb(245 240 233 / 0.35);
+    border-radius: 999px;
+    position: relative;
+    transition: background 200ms;
+  }
+  .knob::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-bone);
+    transition: transform 200ms var(--ease-out-expo);
+  }
+  [aria-pressed='true'] .knob {
+    background: var(--color-ember);
+    border-color: var(--color-ember);
+  }
+  [aria-pressed='true'] .knob::after {
+    transform: translateX(1rem);
+  }
+  @media (max-width: 900px) {
+    .foot-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .foot-brand {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Stage from '../components/home/Stage.astro';
+import Hero from '../components/home/Hero.astro';
+import Surface from '../components/home/Surface.astro';
+import Foundation from '../components/home/Foundation.astro';
+import DesktopReveal from '../components/home/DesktopReveal.astro';
+import Chapters from '../components/home/Chapters.astro';
+import Horizon from '../components/home/Horizon.astro';
+import ChapterRail from '../components/home/ChapterRail.astro';
+---
+
+<Base bleed>
+  <script is:inline slot="head">
+    // Opening sequence policy, decided before first paint: full once, short afterwards, none for reduced motion or deep links.
+    (function () {
+      const h = document.documentElement;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || h.dataset.motion === 'reduce';
+      let seen = false;
+      try {
+        seen = !!localStorage.getItem('kiln-intro-seen');
+        localStorage.setItem('kiln-intro-seen', '1');
+      } catch {
+        /* storage unavailable */
+      }
+      if (reduce || location.hash) h.classList.add('no-intro');
+      else if (seen) h.classList.add('short-intro');
+      // Any key or click skips the opening.
+      const skip = function () {
+        h.classList.add('no-intro');
+        removeEventListener('keydown', skip);
+        removeEventListener('pointerdown', skip);
+      };
+      addEventListener('keydown', skip);
+      addEventListener('pointerdown', skip);
+      setTimeout(skip, 2400);
+    })();
+  </script>
+  <Stage />
+  <ChapterRail />
+  <Hero />
+  <Surface />
+  <Foundation />
+  <DesktopReveal />
+  <Chapters />
+  <Horizon />
+</Base>
+
+<script>
+  import { initHome } from '../animations/home';
+  initHome();
+</script>

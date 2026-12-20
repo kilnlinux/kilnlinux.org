@@ -1,0 +1,237 @@
+---
+import { ArrowLeft } from 'lucide-react';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import DocsNav from '../../components/ui/DocsNav.astro';
+import Status from '../../components/ui/Status.astro';
+import { sortedDocs } from '../../lib/docs';
+
+export async function getStaticPaths() {
+  const docs = await sortedDocs();
+  return docs.map((doc, i) => ({
+    params: { slug: doc.id },
+    props: { doc, prev: docs[i - 1], next: docs[i + 1] },
+  }));
+}
+const { doc, prev, next } = Astro.props;
+const { Content, headings } = await render(doc);
+const url = (p: string) => new URL(p, Astro.site).href;
+const schema = [
+  {
+    '@type': 'TechArticle',
+    headline: doc.data.title,
+    description: doc.data.description,
+    url: url(`/docs/${doc.id}`),
+    inLanguage: 'en',
+    articleSection: doc.data.section,
+    publisher: { '@id': url('/#organization') },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Documentation', item: url('/docs') },
+      { '@type': 'ListItem', position: 2, name: doc.data.title, item: url(`/docs/${doc.id}`) },
+    ],
+  },
+];
+---
+
+<Base title={doc.data.title} description={doc.data.description} type="article" schema={schema}>
+  <div class="wrap doc">
+    <aside class="doc-side">
+      <a href="/docs" class="label link">
+        <span class="arrow" aria-hidden="true">
+          <ArrowLeft size={14} strokeWidth={1.5} />
+        </span>{' '}
+        All docs
+      </a>
+      <div class="mt-8">
+        <DocsNav current={doc.id} />
+      </div>
+    </aside>
+    <article class="doc-main">
+      <header>
+        <h1 class="display-m mt-4">{doc.data.title}</h1>
+        <p class="lede mt-4 max-w-[52ch]!">{doc.data.description}</p>
+        <div class="mt-5">
+          <Status kind={doc.data.status} />
+        </div>
+      </header>
+      <div class="prose-doc">
+        <Content />
+      </div>
+      <nav class="doc-pager" aria-label="Previous and next">
+        {prev ? (
+          <a href={`/docs/${prev.id}`}>
+            <span class="label">Previous</span>
+            {prev.data.title}
+          </a>
+        ) : (
+          <span />
+        )}
+        {next && (
+          <a href={`/docs/${next.id}`} class="text-right">
+            <span class="label">Next</span>
+            {next.data.title}
+          </a>
+        )}
+      </nav>
+    </article>
+    {headings.length > 1 && (
+      <nav class="doc-toc" aria-label="On this page">
+        <p class="label mb-3">On this page</p>
+        <ul>
+          {headings
+            .filter((h) => h.depth === 2)
+            .map((h) => (
+              <li>
+                <a class="link" href={`#${h.slug}`}>
+                  {h.text}
+                </a>
+              </li>
+            ))}
+        </ul>
+      </nav>
+    )}
+  </div>
+</Base>
+
+<style>
+  .doc {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr) 13rem;
+    gap: clamp(2rem, 4vw, 4rem);
+    padding-top: 3rem;
+    padding-bottom: 8rem;
+  }
+  .doc-side,
+  .doc-toc {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+    align-self: start;
+    max-height: calc(100vh - var(--nav-h) - 3rem);
+    overflow: auto;
+  }
+  .doc-toc ul {
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--color-muted);
+  }
+  .doc-main {
+    max-width: 46rem;
+  }
+  .prose-doc {
+    margin-top: 3rem;
+    color: color-mix(in oklab, var(--color-bone) 84%, var(--color-muted));
+  }
+  .prose-doc :global(h2) {
+    margin: 2.75rem 0 1rem;
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+    color: var(--color-bone);
+    scroll-margin-top: calc(var(--nav-h) + 1rem);
+  }
+  .prose-doc :global(p),
+  .prose-doc :global(ul),
+  .prose-doc :global(ol),
+  .prose-doc :global(table),
+  .prose-doc :global(pre),
+  .prose-doc :global(blockquote) {
+    margin: 1rem 0;
+  }
+  .prose-doc :global(ul) {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .prose-doc :global(ol) {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  .prose-doc :global(li) {
+    margin: 0.35rem 0;
+  }
+  .prose-doc :global(a) {
+    color: var(--color-amber);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-doc :global(strong) {
+    color: var(--color-bone);
+  }
+  .prose-doc :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    color: var(--color-dust);
+  }
+  .prose-doc :global(pre) {
+    padding: 1rem 1.25rem;
+    background: var(--color-carbon) !important;
+    border: 1px solid var(--color-line);
+    overflow-x: auto;
+    font-size: 0.85rem;
+  }
+  .prose-doc :global(blockquote) {
+    padding: 1rem 1.25rem;
+    border-left: 2px solid var(--color-ember);
+    background: rgb(231 107 54 / 0.06);
+  }
+  .prose-doc :global(table) {
+    width: 100%;
+    font-size: 0.9rem;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+  }
+  .prose-doc :global(th),
+  .prose-doc :global(td) {
+    text-align: left;
+    padding: 0.6rem 1rem 0.6rem 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .prose-doc :global(th) {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    font-weight: 400;
+  }
+  .doc-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .doc-pager a {
+    display: grid;
+    gap: 0.3rem;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+  }
+  .doc-pager a:hover {
+    color: var(--color-amber);
+  }
+  @media (max-width: 1200px) {
+    .doc {
+      grid-template-columns: 14rem minmax(0, 1fr);
+    }
+    .doc-toc {
+      display: none;
+    }
+  }
+  @media (max-width: 860px) {
+    .doc {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .doc-side {
+      position: static;
+      max-height: none;
+    }
+    .doc-side > div {
+      display: none;
+    }
+  }
+</style>

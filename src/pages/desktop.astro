@@ -1,0 +1,64 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Desktop from '../components/desktop/Desktop';
+import { wallpapers } from '../components/desktop/wallpapers';
+const walls = await wallpapers(getImage);
+---
+
+<Base
+  title="Desktop preview"
+  description="An interactive, in-browser concept preview of the planned Kiln Linux desktop: KDE Plasma-inspired windows, panel, launcher, settings and a simulated terminal."
+>
+  <section class="wrap dt">
+    <div class="dt-head">
+      <div>
+        <h1 class="display-m mt-4">Explore a different desktop.</h1>
+      </div>
+      <ul class="dt-tips label">
+        <li>Drag title bars · resize from the corner</li>
+        <li>Focus a title bar: arrows move, Shift + arrows resize</li>
+        <li>Esc closes menus · double-click maximises</li>
+      </ul>
+    </div>
+    <div class="dt-frame">
+      <Desktop client:load wallpapers={walls} autoOpen={['files', 'terminal', 'control']} />
+    </div>
+    <p class="prose-k mt-6 text-sm">
+      This is a concept preview built with HTML and React. It approximates the planned KDE Plasma-based
+      desktop. It is not a running operating system and no commands are executed.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .dt {
+    padding-top: 3rem;
+    padding-bottom: 6rem;
+  }
+  .dt-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .dt-tips {
+    display: grid;
+    gap: 0.35rem;
+    text-align: right;
+  }
+  .dt-frame {
+    height: calc(100svh - var(--nav-h) - 13rem);
+    min-height: 540px;
+  }
+  @media (max-width: 700px) {
+    .dt-tips {
+      text-align: left;
+    }
+    .dt-frame {
+      height: 78svh;
+    }
+  }
+</style>

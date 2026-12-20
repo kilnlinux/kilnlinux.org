@@ -1,0 +1,299 @@
+---
+import { ArrowDown, ArrowRight } from 'lucide-react';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/ui/PageHead.astro';
+import CodeBlock from '../components/ui/CodeBlock.astro';
+import { release } from '../data/release';
+import { site } from '../config/site';
+const r = release.current;
+---
+
+<Base
+  title="Download"
+  description="Kiln Linux release status, system requirements and how to verify downloads. No public ISO exists yet."
+>
+  <PageHead title={r ? `Kiln ${r.version}` : 'Not yet.<br/>Worth the wait.'} image="gale" position="30% 70%">
+    {r ? (
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a class="btn" href={r.isoUrl}>
+          Download ISO{' '}
+          <span class="arrow" aria-hidden="true">
+            <ArrowDown size={16} strokeWidth={1.5} />
+          </span>
+        </a>
+        <p class="label">
+          {r.isoSize} · {r.date} · {r.channel}
+        </p>
+      </div>
+    ) : (
+      <div class="dl-status mt-10">
+        <p class="tag">{release.statusLabel}</p>
+        <p class="lede mt-5">
+          There is no Kiln ISO to download yet, so there are no checksums or signatures either. They will
+          appear here with the first public build. Target: {release.targetWindow}.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="btn" href="/docs/installation-preparation">
+            Prepare for install{' '}
+            <span class="arrow" aria-hidden="true">
+              <ArrowRight size={16} strokeWidth={1.5} />
+            </span>
+          </a>
+        </div>
+      </div>
+    )}
+  </PageHead>
+
+  <div class="wrap dl">
+    <section aria-labelledby="ver-h" class="dl-row">
+      <h2 id="ver-h" class="label">
+        Release
+      </h2>
+      <dl class="dl-grid">
+        <div>
+          <dt>Status</dt>
+          <dd>{release.statusLabel}</dd>
+        </div>
+        <div>
+          <dt>Version</dt>
+          <dd>{r?.version ?? '—'}</dd>
+        </div>
+        <div>
+          <dt>Release date</dt>
+          <dd>{r?.date ?? `Target ${release.targetWindow}`}</dd>
+        </div>
+        <div>
+          <dt>Image size</dt>
+          <dd>{r?.isoSize ?? '—'}</dd>
+        </div>
+        <div class="wide">
+          <dt>SHA-256</dt>
+          <dd class="mono">{r?.sha256 ?? 'Published with the first image'}</dd>
+        </div>
+        <div class="wide">
+          <dt>Signing key</dt>
+          <dd class="mono">{release.signingKey.fingerprint || 'Published before the first image'}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="req-h" class="dl-row">
+      <h2 id="req-h" class="label">
+        System requirements <span class="tag ml-2">Planned</span>
+      </h2>
+      <div class="req">
+        {(['minimum', 'recommended'] as const).map((k) => (
+          <div>
+            <h3 class="text-xl capitalize">{k}</h3>
+            <dl class="req-list">
+              {release.requirements[k].map(([a, b]) => (
+                <div>
+                  <dt>{a}</dt>
+                  <dd>{b}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="verify-h" class="dl-row">
+      <h2 id="verify-h" class="label">
+        Verify a download
+      </h2>
+      <div class="verify">
+        <p class="prose-k">
+          Never install an image you have not verified. Once releases exist, check both the checksum and the
+          signature. The commands are standard; the file names are examples.
+        </p>
+        <ol class="steps">
+          <li>
+            <h3>Check the checksum</h3>
+            <CodeBlock code="sha256sum -c kiln.iso.sha256" />
+          </li>
+          <li>
+            <h3>Import the Kiln signing key</h3>
+            <CodeBlock code="gpg --auto-key-locate clear,wkd -v --locate-external-key <key-address>" />
+            <p class="text-sm text-muted mt-2">
+              The key address and fingerprint will be published here and in the docs.
+            </p>
+          </li>
+          <li>
+            <h3>Check the signature</h3>
+            <CodeBlock code="gpg --verify kiln.iso.sig kiln.iso" />
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section aria-labelledby="install-h" class="dl-row">
+      <h2 id="install-h" class="label">
+        Installation
+      </h2>
+      <ol class="install">
+        <li>
+          <span>01</span>Back up your data and check firmware settings.{' '}
+          <a class="link text-amber" href="/docs/installation-preparation">
+            Preparation guide
+          </a>
+        </li>
+        <li>
+          <span>02</span>Write the verified image to a USB drive.
+        </li>
+        <li>
+          <span>03</span>Boot from USB in UEFI mode and start the Kiln installer.
+        </li>
+        <li>
+          <span>04</span>Choose a preset or load a kiln.toml file, then install.
+        </li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="mirror-h" class="dl-row">
+      <h2 id="mirror-h" class="label">
+        Mirrors
+      </h2>
+      {release.mirrors.length ? (
+        <label class="mirror">
+          <span class="sr-only">Mirror</span>
+          <select>
+            {release.mirrors.map((m) => (
+              <option value={m.url}>
+                {m.name} — {m.region}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : (
+        <p class="prose-k">
+          Mirror selection arrives with the first image. Hosting a mirror?{' '}
+          {site.links.contributing ? (
+            <a class="link" href={site.links.contributing}>
+              Get in touch
+            </a>
+          ) : (
+            'Contact details will be published here.'
+          )}
+        </p>
+      )}
+    </section>
+
+    <section aria-labelledby="prev-h" class="dl-row">
+      <h2 id="prev-h" class="label">
+        Release notes and previous releases
+      </h2>
+      {release.previous.length ? (
+        <ul class="prev">
+          {release.previous.map((p) => (
+            <li>
+              <a class="link" href={p.isoUrl}>
+                {p.version}
+              </a>{' '}
+              · {p.date} · {p.notes}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="prose-k">None yet. Release notes will be published with each image.</p>
+      )}
+    </section>
+  </div>
+</Base>
+
+<style>
+  .dl {
+    padding-bottom: 8rem;
+  }
+  .dl-row {
+    display: grid;
+    grid-template-columns: 16rem 1fr;
+    gap: 2rem;
+    padding: 3rem 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .dl-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .dl-grid .wide {
+    grid-column: span 2;
+  }
+  .dl-grid dt,
+  .req-list dt {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .dl-grid dd {
+    margin-top: 0.35rem;
+    font-size: 1.05rem;
+  }
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.85rem !important;
+    word-break: break-all;
+    color: var(--color-dust);
+  }
+  .req {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+  .req-list {
+    margin-top: 1rem;
+    display: grid;
+  }
+  .req-list div {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .verify {
+    display: grid;
+    gap: 2rem;
+  }
+  .steps {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .steps h3 {
+    margin-bottom: 0.6rem;
+    font-size: 1.1rem;
+  }
+  .install {
+    display: grid;
+    gap: 1rem;
+  }
+  .install li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    font-size: 1.05rem;
+  }
+  .install span {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-amber);
+    padding-top: 0.3rem;
+  }
+  .mirror select {
+    min-height: 44px;
+    padding: 0 1rem;
+    background: var(--color-carbon);
+    border: 1px solid var(--color-line);
+  }
+  @media (max-width: 900px) {
+    .dl-row,
+    .req {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .dl-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

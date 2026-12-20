@@ -1,0 +1,112 @@
+---
+import '../styles/global.css';
+import Nav from '../components/nav/Nav.astro';
+import Footer from '../components/nav/Footer.astro';
+import { site } from '../config/site';
+import soraLatin from '@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Pages with their own full-bleed opening skip the top padding. */
+  bleed?: boolean;
+  /** og:type; docs pages are articles. */
+  type?: 'website' | 'article';
+  /** Keep a page out of search results (the 404). */
+  noindex?: boolean;
+  /** Extra schema.org nodes for this page, added to the site-wide graph. */
+  schema?: Record<string, unknown>[];
+}
+const {
+  title,
+  description = site.description,
+  bleed = false,
+  type = 'website',
+  noindex = false,
+  schema = [],
+} = Astro.props;
+const fullTitle = title ? `${title} — ${site.name}` : site.homeTitle;
+const origin = Astro.site ?? new URL('https://www.kilnlinux.org');
+// One URL per page: no trailing slash, no .html, matching internal links and the sitemap.
+const path = Astro.url.pathname
+  .replace(/\.html$/, '')
+  .replace(/\/index$/, '/')
+  .replace(/(.)\/$/, '$1');
+const canonical = new URL(path, origin).href;
+const ogImage = new URL('/og.jpg', origin).href;
+const orgId = new URL('/#organization', origin).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': orgId,
+      name: site.name,
+      url: origin.href,
+      logo: new URL('/apple-touch-icon.png', origin).href,
+      sameAs: Object.values(site.links).filter(Boolean),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': new URL('/#website', origin).href,
+      name: site.name,
+      url: origin.href,
+      description: site.description,
+      inLanguage: 'en',
+      publisher: { '@id': orgId },
+    },
+    ...schema,
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#090807" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="preload" href={soraLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Kiln Linux mark over a Martian landscape at Gale Crater" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      // Before first paint: apply the saved motion preference so nothing animates that should not.
+      try {
+        if (localStorage.getItem('kiln-motion') === 'reduce')
+          document.documentElement.dataset.motion = 'reduce';
+      } catch {
+        /* storage unavailable: keep defaults */
+      }
+    </script>
+    <slot name="head" />
+  </head>
+  <body class:list={[!bleed && 'pt-(--nav-h)']}>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <Nav />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

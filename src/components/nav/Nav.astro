@@ -1,0 +1,285 @@
+---
+import Logo from '../brand/Logo.astro';
+import { nav, site } from '../../config/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) =>
+  !href.includes('#') && (href === path || (href !== '/' && path.startsWith(href)));
+---
+
+<header class="nav" data-nav>
+  <div class="wrap nav-inner">
+    <a href="/" class="nav-logo" aria-label={`${site.name} home`}>
+      <Logo class="h-7 w-7" />
+      <span class="nav-name">Kiln</span>
+    </a>
+
+    <nav aria-label="Primary" class="nav-links">
+      <ul>
+        {nav.slice(0, -1).map((item) => (
+          <li>
+            <a href={item.href} class="link" aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="nav-end">
+      <a href="/download" class="nav-cta" aria-current={isCurrent('/download') ? 'page' : undefined}>
+        Download
+      </a>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+      >
+        <span class="sr-only">Menu</span>
+        <span aria-hidden="true" class="bars">
+          <i></i>
+          <i></i>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="mobile" data-menu hidden>
+    <nav aria-label="Mobile">
+      <ol>
+        {nav.map((item, i) => (
+          <li style={`--i:${i}`}>
+            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              <span class="label">{String(i + 1).padStart(2, '0')}</span>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <p class="label mobile-foot">
+      {site.status} — target {site.targetYear}
+    </p>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-nav]')!;
+  const toggle = header.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const menu = header.querySelector<HTMLElement>('[data-menu]')!;
+
+  // Compact, solid nav once the page has moved. Passive listener, one class flip.
+  const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    header.toggleAttribute('data-open', open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      menu.hidden = false;
+      requestAnimationFrame(() => menu.classList.add('is-open'));
+      menu.querySelector('a')?.focus();
+    } else {
+      menu.classList.remove('is-open');
+      setTimeout(() => {
+        if (!menu.classList.contains('is-open')) menu.hidden = true;
+      }, 420);
+    }
+  };
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', (e) => (e.target as HTMLElement).closest('a') && setOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.hasAttribute('data-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+</script>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    padding-top: env(safe-area-inset-top);
+  }
+  /* Blur lives on a pseudo-element: backdrop-filter on .nav itself would trap the fixed mobile menu inside the header. */
+  .nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgb(9 8 7 / 0.72);
+    backdrop-filter: blur(14px) saturate(1.2);
+    opacity: 0;
+    transition: opacity 300ms var(--ease-out-expo);
+  }
+  .nav[data-scrolled]::before {
+    opacity: 1;
+  }
+  .nav::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: var(--color-line);
+    opacity: 0;
+    transition: opacity 300ms;
+  }
+  .nav[data-scrolled]::after {
+    opacity: 1;
+  }
+  .nav-inner {
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    transition: height 300ms var(--ease-out-expo);
+  }
+  .nav[data-scrolled] .nav-inner {
+    height: 3.5rem;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 44px;
+  }
+  .nav-name {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+  }
+  .nav-links {
+    margin-inline: auto;
+  }
+  .nav-links ul {
+    display: flex;
+    gap: clamp(1rem, 2.2vw, 2.25rem);
+  }
+  .nav-links a {
+    font-size: 0.875rem;
+    color: color-mix(in oklab, var(--color-bone) 78%, transparent);
+    padding-block: 0.4rem;
+    transition: color 180ms;
+  }
+  .nav-links a:hover,
+  .nav-links a[aria-current='page'] {
+    color: var(--color-bone);
+  }
+  .nav-links a[aria-current='page'] {
+    background-size: 100% 1px;
+  }
+  .nav-end {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .nav-cta {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.7rem 1rem;
+    border: 1px solid rgb(245 240 233 / 0.3);
+    transition:
+      background 200ms,
+      color 200ms,
+      border-color 200ms;
+  }
+  .nav-cta:hover,
+  .nav-cta[aria-current='page'] {
+    background: var(--color-bone);
+    color: var(--color-obsidian);
+    border-color: var(--color-bone);
+  }
+  .nav-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+  }
+  .bars {
+    display: grid;
+    gap: 6px;
+    width: 22px;
+  }
+  .bars i {
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 300ms var(--ease-out-expo);
+  }
+  .nav[data-open] .bars i:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+  .nav[data-open] .bars i:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+  .mobile {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-obsidian);
+    padding: calc(var(--nav-h) + 2rem + env(safe-area-inset-top)) var(--gutter)
+      calc(2rem + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 420ms var(--ease-in-out-quart);
+  }
+  .mobile.is-open {
+    clip-path: inset(0);
+  }
+  .mobile ol {
+    display: grid;
+  }
+  .mobile li {
+    border-bottom: 1px solid var(--color-line);
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 400ms var(--ease-out-expo),
+      transform 500ms var(--ease-out-expo);
+    transition-delay: calc(120ms + var(--i) * 40ms);
+  }
+  .mobile.is-open li {
+    opacity: 1;
+    transform: none;
+  }
+  .mobile a {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1rem 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+  }
+  .mobile a[aria-current='page'] {
+    color: var(--color-amber);
+  }
+  @media (max-width: 1080px) {
+    .nav-links {
+      display: none;
+    }
+    .nav-end {
+      margin-left: auto;
+    }
+  }
+  @media (max-width: 1080px) {
+    .nav-toggle {
+      display: grid;
+    }
+  }
+  @media (max-width: 420px) {
+    .nav-cta {
+      display: none;
+    }
+  }
+</style>

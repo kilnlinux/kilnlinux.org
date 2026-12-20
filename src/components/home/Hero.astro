@@ -1,0 +1,324 @@
+---
+import { site } from '../../config/site';
+import { ArrowRight } from 'lucide-react';
+import Logo from '../brand/Logo.astro';
+---
+
+<div class="intro" data-intro aria-hidden="true">
+  <div class="intro-top"></div>
+  <div class="intro-bottom"></div>
+  <span class="intro-line"></span>
+  <Logo class="intro-logo" />
+</div>
+
+<section
+  id="overview"
+  class="hero"
+  data-scene
+  aria-labelledby="hero-title"
+  data-chapter="00"
+  data-chapter-name="Arrival"
+>
+  <div class="wrap hero-grid">
+    <h1 id="hero-title" class="display-xl hero-title" data-hero-title>
+      <span class="line">
+        <span class="reveal-b" style="--d:1">
+          Kiln
+        </span>
+      </span>
+      <span class="line">
+        <span class="reveal-b" style="--d:2">
+          Linux
+        </span>
+      </span>
+    </h1>
+
+    <div class="hero-copy" data-hero-copy>
+      <p class="display-m hero-sub reveal-a" style="--d:3">
+        Forged for freedom.
+      </p>
+      <p class="lede mt-5 reveal-a" style="--d:4">
+        A lightweight, modular Arch-based operating system built around your hardware, your workflow and your
+        choices.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3 reveal-a" style="--d:5">
+        <a href="#foundation" class="btn" data-magnetic>
+          Explore Kiln{' '}
+          <span class="arrow" aria-hidden="true">
+            <ArrowRight size={16} strokeWidth={1.5} />
+          </span>
+        </a>
+        <a href={site.links.github} class="btn btn-ghost" data-magnetic rel="noopener">
+          Follow development
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-foot reveal-a" style="--d:6">
+      <p class="label hide-sm" data-env-status>
+        Environment · Photograph, NASA/JPL-Caltech/MSSS
+      </p>
+      <a href="#surface" class="label scroll-cue">
+        <span>Scroll</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100svh;
+    display: flex;
+  }
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto auto;
+    column-gap: 1.5rem;
+    padding-top: calc(var(--nav-h) + 2.5rem);
+    padding-bottom: calc(1.75rem + env(safe-area-inset-bottom));
+    min-height: 100svh;
+  }
+  .hero-title {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    align-self: end;
+    margin-left: -0.05em;
+    text-shadow: 0 2px 50px rgb(9 8 7 / 0.35);
+  }
+  .hero-title .line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+  }
+  .hero-title .line:nth-child(2) {
+    padding-left: 0.62em;
+    color: color-mix(in oklab, var(--color-bone) 88%, var(--color-dust));
+  }
+  .hero-title .line > span {
+    display: inline-block;
+  }
+  .hero-copy {
+    grid-column: 8 / -1;
+    grid-row: 3;
+    align-self: end;
+    padding-bottom: 1.4rem;
+  }
+  .hero-sub {
+    color: var(--color-bone);
+  }
+  .hero-foot {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgb(245 240 233 / 0.16);
+  }
+  @keyframes pulse {
+    50% {
+      box-shadow: 0 0 0 5px rgb(231 107 54 / 0);
+    }
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgb(231 107 54 / 0.5);
+    }
+  }
+  .scroll-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 44px;
+  }
+  .scroll-cue i {
+    position: relative;
+    width: 1px;
+    height: 2.25rem;
+    background: rgb(245 240 233 / 0.25);
+    overflow: hidden;
+  }
+  .scroll-cue i::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-bone);
+    animation: cue 2.2s var(--ease-in-out-quart) infinite;
+  }
+  @keyframes cue {
+    0% {
+      transform: translateY(-100%);
+    }
+    60%,
+    100% {
+      transform: translateY(100%);
+    }
+  }
+
+  /* Layout: headline on the horizon, copy to the right, stacked on narrow screens. */
+  @media (max-width: 1023px) {
+    .hero-title {
+      grid-row: 2;
+      align-self: center;
+    }
+    .hero-copy {
+      grid-column: 1 / -1;
+      grid-row: 3;
+    }
+  }
+  @media (max-width: 640px) {
+    .hero-title {
+      font-size: clamp(4.2rem, 25vw, 7rem);
+      align-self: end;
+      margin-bottom: 1.25rem;
+    }
+    .hide-sm {
+      display: none;
+    }
+  }
+
+  /* ---------- Opening sequence (CSS only, so it never waits on JavaScript) ---------- */
+  .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+  }
+  .intro-top,
+  .intro-bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50.5%;
+    background: var(--color-obsidian);
+  }
+  .intro-top {
+    top: 0;
+    animation: lidTop 1000ms var(--ease-in-out-quart) 850ms both;
+  }
+  .intro-bottom {
+    bottom: 0;
+    animation: lidBottom 1000ms var(--ease-in-out-quart) 850ms both;
+  }
+  .intro-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-amber) 30%,
+      #fff3e6 50%,
+      var(--color-amber) 70%,
+      transparent
+    );
+    box-shadow: 0 0 24px 2px rgb(255 152 95 / 0.5);
+    transform: scaleX(0);
+    animation: sunline 1300ms var(--ease-out-expo) 300ms both;
+  }
+  :global(.intro-logo) {
+    position: relative;
+    width: 3.25rem;
+    height: 3.25rem;
+    color: var(--color-bone);
+    animation: logoIn 1100ms var(--ease-out-expo) both;
+  }
+  @keyframes logoIn {
+    0% {
+      opacity: 0;
+      transform: translateY(6px);
+      filter: blur(6px);
+    }
+    45% {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+    80% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes sunline {
+    0% {
+      transform: scaleX(0);
+      opacity: 0;
+    }
+    40% {
+      opacity: 1;
+    }
+    70% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scaleX(1);
+      opacity: 0;
+    }
+  }
+  @keyframes lidTop {
+    to {
+      transform: translateY(-100%);
+    }
+  }
+  @keyframes lidBottom {
+    to {
+      transform: translateY(100%);
+    }
+  }
+  .reveal-a,
+  .reveal-b {
+    animation: rise 900ms var(--ease-out-expo) both;
+    animation-delay: calc(1250ms + var(--d) * 80ms);
+  }
+  .reveal-b {
+    animation-name: lift;
+    animation-duration: 1200ms;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @keyframes lift {
+    from {
+      transform: translateY(105%);
+    }
+  }
+  :global(html:not(.no-intro) .nav) {
+    animation: rise 700ms var(--ease-out-expo) 1650ms both;
+  }
+  /* Returning visitors, reduced motion or a skip: no opening, content immediately. */
+  :global(html.no-intro) .intro {
+    display: none;
+  }
+  :global(html.no-intro) .reveal-a,
+  :global(html.no-intro) .reveal-b {
+    animation: none;
+  }
+  /* Later visits get a short version: content rises without the curtain. */
+  :global(html.short-intro) .intro {
+    display: none;
+  }
+  :global(html.short-intro) .reveal-a,
+  :global(html.short-intro) .reveal-b {
+    animation-delay: calc(80ms + var(--d) * 60ms);
+  }
+  :global(html.short-intro .nav) {
+    animation: none !important;
+  }
+</style>

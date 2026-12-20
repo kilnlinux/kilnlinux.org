@@ -1,0 +1,358 @@
+---
+import { ArrowRight } from 'lucide-react';
+import { getImage } from 'astro:assets';
+import Desktop from '../desktop/Desktop';
+import Builder from '../builder/Builder';
+import Profiles from '../profiles/Profiles';
+import Recovery from '../recovery/Recovery';
+import { benchmarks } from '../../data/benchmarks';
+import { wallpapers } from '../desktop/wallpapers';
+
+const walls = await wallpapers(getImage);
+const principles = [
+  [
+    'Hardware-aware',
+    'The installer is planned to detect CPU, GPU and form factor, then pick drivers and a starting profile to match.',
+  ],
+  [
+    'Few background services',
+    'Nothing runs unless a module you chose needs it. You can list every service and why it is there.',
+  ],
+  ['ZRAM by default', 'Compressed swap in memory, sized to your RAM, instead of a swap partition.'],
+  [
+    'CPU power management',
+    'Profiles switch energy preferences through standard kernel interfaces. No hidden tuning.',
+  ],
+  [
+    'Reversible',
+    'Every optimisation is a setting in kiln.toml. Turn it off and the system returns to the Arch default.',
+  ],
+  [
+    'Gaming integration',
+    'GameMode, Vulkan drivers and 32-bit libraries arrive with the Gaming module, not before.',
+  ],
+];
+---
+
+<section
+  id="demo"
+  class="demo"
+  data-chapter="03"
+  data-chapter-name="The desktop"
+  aria-labelledby="demo-title"
+>
+  <div class="wrap">
+    <div class="demo-head">
+      <h2 id="demo-title" class="display-m">
+        Explore a different desktop.
+      </h2>
+      <p class="prose-k">
+        Open apps from the panel, drag and resize windows, switch themes, accents, wallpapers and panel
+        layouts. Try
+        <code>kilnctl profile list</code> in the terminal.
+      </p>
+    </div>
+    <div class="demo-frame">
+      <Desktop client:visible wallpapers={walls} />
+    </div>
+    <p class="label mt-4">
+      <a class="link" href="/desktop">
+        Open the full-page demo{' '}
+        <span class="arrow" aria-hidden="true">
+          <ArrowRight size={14} strokeWidth={1.5} />
+        </span>
+      </a>
+    </p>
+  </div>
+</section>
+
+<section
+  id="system"
+  class="dark-section"
+  data-chapter="04"
+  data-chapter-name="Your system"
+  aria-labelledby="system-title"
+>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="system-title" class="display-l" data-split>
+        Choose what stays.
+      </h2>
+      <p class="lede">
+        Kiln is assembled from modules. Start from a preset, add what you need, and see the configuration Kiln
+        would install from. Dependencies appear on their own, with the reason.
+      </p>
+    </div>
+    <Builder client:visible />
+  </div>
+</section>
+
+<section
+  id="performance"
+  class="dark-section perf"
+  data-chapter="05"
+  data-chapter-name="Performance"
+  aria-labelledby="perf-title"
+>
+  <div class="perf-kinetic" aria-hidden="true">
+    <span data-kinetic="-1">Every resource matters · Every resource matters ·</span>
+    <span data-kinetic="1">Idle is quiet · Load is honest · Settings are visible ·</span>
+  </div>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="perf-title" class="display-l" data-split>
+        Every resource matters.
+      </h2>
+      <p class="lede">
+        Performance in Kiln means fewer things running, sensible defaults for your hardware, and profiles you
+        can inspect in kiln.toml.
+      </p>
+    </div>
+    <Profiles client:visible />
+
+    <ol class="principles">
+      {principles.map(([k, v], i) => (
+        <li data-reveal="line" style={`--i:${i % 3}`}>
+          <span class="label">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{k}</h3>
+          <p>{v}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="bench" id="benchmarks">
+      <div>
+        <p class="label label-accent">Benchmarks</p>
+        <h3 class="display-m mt-4 text-[clamp(1.6rem,2.6vw,2.4rem)]!">Measured, or not shown.</h3>
+      </div>
+      {benchmarks.runs.length === 0 ? (
+        <div class="bench-body">
+          <p class="tag">Development state · no results yet</p>
+          <p class="prose-k mt-4">
+            Kiln has no published benchmarks. When it does, each result will list hardware, kernel, profile
+            and the exact command, so anyone can reproduce it. Results load from{' '}
+            <code>src/data/benchmarks.json</code>.
+          </p>
+          <ol class="method">
+            <li>Same machine, fresh installs, same kernel version where possible.</li>
+            <li>Boot time, idle memory, idle power and selected workloads.</li>
+            <li>Each test run several times; median reported with spread.</li>
+            <li>Raw data and scripts published alongside results.</li>
+          </ol>
+        </div>
+      ) : (
+        <table class="bench-table">
+          <caption class="sr-only">Benchmark results</caption>
+          <thead>
+            <tr>
+              <th>Test</th>
+              <th>Profile</th>
+              <th>Hardware</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            {benchmarks.runs.map((r) => (
+              <tr>
+                <td>{r.test}</td>
+                <td>{r.profile}</td>
+                <td>{r.hardware}</td>
+                <td>
+                  {r.value} {r.unit}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  </div>
+</section>
+
+<section
+  id="recovery"
+  class="dark-section recovery"
+  data-chapter="06"
+  data-chapter-name="Recovery"
+  aria-labelledby="recovery-title"
+>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="recovery-title" class="display-l" data-split>
+        Experiment freely.
+        <br />
+        <span class="text-dust">Recover confidently.</span>
+      </h2>
+      <p class="lede">
+        Scrub through an update that goes wrong, and back. <span class="tag align-middle">Planned</span>
+      </p>
+    </div>
+    <Recovery client:visible />
+    <div class="caveat">
+      <p class="label">Snapshots are not backups</p>
+      <p class="prose-k">
+        A snapshot lives on the same disk as your system. It protects against bad updates and configuration
+        mistakes, not against disk failure, theft or deletion of the disk itself. Keep independent backups of
+        your personal files.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .demo {
+    position: relative;
+    z-index: 2;
+    background: var(--color-obsidian);
+    padding: clamp(5rem, 12vh, 9rem) 0;
+  }
+  .demo-head {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: 2rem;
+  }
+  .demo-frame {
+    height: min(78vh, 760px);
+    min-height: 520px;
+  }
+  .dark-section {
+    position: relative;
+    z-index: 2;
+    background: var(--color-volcanic);
+    padding: clamp(6rem, 14vh, 11rem) 0;
+    overflow: clip;
+  }
+  #system {
+    background:
+      radial-gradient(80% 50% at 85% 0%, rgb(143 56 36 / 0.16), transparent 70%),
+      linear-gradient(180deg, var(--color-obsidian), var(--color-volcanic) 30%);
+  }
+  .perf {
+    background:
+      radial-gradient(60% 50% at 10% 30%, rgb(198 80 46 / 0.1), transparent 70%), var(--color-carbon);
+  }
+  .recovery {
+    background: linear-gradient(180deg, var(--color-carbon), var(--color-basalt));
+  }
+  .sec-head {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 62rem;
+    margin-bottom: clamp(3rem, 7vh, 5rem);
+  }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    color: var(--color-amber);
+  }
+  .perf-kinetic {
+    position: absolute;
+    top: 3.5rem;
+    left: 0;
+    right: 0;
+    display: grid;
+    gap: 0.25rem;
+    pointer-events: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(3rem, 9vw, 9rem);
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(245 240 233 / 0.06);
+  }
+  .perf-kinetic span {
+    display: block;
+    will-change: transform;
+  }
+  .perf .wrap {
+    position: relative;
+  }
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 3rem;
+    margin-top: clamp(4rem, 10vh, 7rem);
+  }
+  .principles li {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .principles h3 {
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+  .principles p {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+  }
+  .bench {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 3rem;
+    margin-top: clamp(4rem, 10vh, 7rem);
+    padding: clamp(1.5rem, 3vw, 3rem);
+    border: 1px solid var(--color-line);
+    background: repeating-linear-gradient(-45deg, rgb(245 240 233 / 0.015) 0 2px, transparent 2px 10px);
+  }
+  .method {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 0.5rem;
+    counter-reset: m;
+    font-size: 0.92rem;
+  }
+  .method li {
+    counter-increment: m;
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    color: color-mix(in oklab, var(--color-bone) 80%, var(--color-muted));
+  }
+  .method li::before {
+    content: counter(m, decimal-leading-zero);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-muted);
+    padding-top: 0.25rem;
+  }
+  .bench-table {
+    width: 100%;
+    font-size: 0.9rem;
+  }
+  .bench-table th {
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .caveat {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    gap: 2rem;
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+  @media (max-width: 900px) {
+    .demo-head,
+    .bench,
+    .caveat {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .principles {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .demo-frame {
+      height: 82svh;
+      min-height: 480px;
+    }
+  }
+</style>

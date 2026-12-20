@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/ui/PageHead.astro';
+---
+
+<Base
+  title="About"
+  description="Why Kiln Linux exists, how it is designed, and the goals for its first release."
+>
+  <PageHead
+    title="Raw material,<br/>carefully fired."
+    lede="A kiln fires clay until it holds its shape. Kiln Linux starts from Arch and adds the defaults, snapshots and tools you need to use it daily."
+    image="gale"
+    position="70% 60%"
+  />
+  <div class="wrap about">
+    <section>
+      <h2 class="label">Purpose</h2>
+      <div class="prose-k text-lg">
+        <p>
+          Arch Linux gives complete control and current software, but asks you to assemble everything
+          yourself. Many Arch-based distributions solve that by adding a lot. Kiln tries to add as little as
+          possible: a guided install, one well-configured desktop, snapshots, modules and a few honest tools.
+        </p>
+      </div>
+    </section>
+    <section>
+      <h2 class="label">Design</h2>
+      <div class="prose-k text-lg">
+        <p>
+          The identity draws on Mars: oxidised iron, basalt, fine dust and low sunlight. A kiln and a planet
+          both turn raw minerals into something finished under heat and pressure. The logo is a K whose arms
+          open like split strata, with the sun rising in the gap.
+        </p>
+        <p class="mt-4">
+          The same mark, colours and type are planned for the installer, the bootloader theme and the desktop,
+          so the system looks like one thing from power-on.
+        </p>
+      </div>
+    </section>
+    <section>
+      <h2 class="label">Goals for 1.0</h2>
+      <ul class="goals">
+        <li>A bootable, signed ISO with a guided installer.</li>
+        <li>KDE Plasma on Wayland with Kiln defaults.</li>
+        <li>Btrfs snapshots before updates, bootable from Limine.</li>
+        <li>Modules and performance profiles managed by kilnctl.</li>
+        <li>Public, reproducible benchmark methodology.</li>
+        <li>Documentation that separates what works from what is planned.</li>
+      </ul>
+    </section>
+    <section id="credits">
+      <h2 class="label">Credits</h2>
+      <div class="prose-k">
+        <p>
+          Mars photographs: NASA/JPL-Caltech/MSSS, Curiosity rover Mastcam, PIA19803 (“Curiosity Rover View of
+          Alluring Martian Geology Ahead”) and PIA25414 (“Curiosity’s View of Sand Ridges and Bolívar”). NASA
+          imagery is generally not subject to copyright in the United States; NASA does not endorse this
+          project.
+        </p>
+        <p class="mt-4">
+          The real-time terrain is procedural and original. Typefaces: Sora and Instrument Sans (SIL Open Font
+          License), IBM Plex Mono (SIL Open Font License). Icons: Lucide (ISC License).
+        </p>
+        <p class="mt-4">
+          Arch Linux is a trademark of its respective owners. KDE and Plasma are trademarks of KDE e.V. Kiln
+          Linux is not affiliated with either.
+        </p>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .about {
+    padding-bottom: 8rem;
+  }
+  .about section {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 46rem);
+    gap: 2rem;
+    padding: 3rem 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .goals {
+    display: grid;
+    gap: 0.75rem;
+    font-size: 1.1rem;
+  }
+  .goals li {
+    display: grid;
+    grid-template-columns: 1.75rem 1fr;
+  }
+  .goals li::before {
+    content: '';
+    width: 0.7rem;
+    height: 1px;
+    margin-top: 0.85em;
+    background: var(--color-ember);
+  }
+  @media (max-width: 800px) {
+    .about section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

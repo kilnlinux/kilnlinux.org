@@ -1,0 +1,67 @@
+---
+import { ArrowRight } from 'lucide-react';
+import Base from '../layouts/Base.astro';
+import { Picture } from 'astro:assets';
+import bolivar from '../assets/mars/bolivar.jpg';
+---
+
+<Base title="Lost on Mars" description="This page does not exist." bleed noindex>
+  <section class="lost">
+    <Picture
+      src={bolivar}
+      formats={['avif', 'webp']}
+      widths={[960, 1600, 2400]}
+      sizes="100vw"
+      alt=""
+      class="lost-img"
+      loading="eager"
+    />
+    <div class="lost-shade" aria-hidden="true"></div>
+    <div class="wrap lost-inner">
+      <h1 class="display-xl mt-6">
+        Lost on
+        <br />
+        Mars.
+      </h1>
+      <p class="lede mt-6">We could not find that page. It may have moved, or the link may be wrong.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/" class="btn">
+          Return to base{' '}
+          <span class="arrow" aria-hidden="true">
+            <ArrowRight size={16} strokeWidth={1.5} />
+          </span>
+        </a>
+        <a href="/docs" class="btn btn-ghost">
+          Search the docs
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+  .lost :global(.lost-img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.55) saturate(1.1) sepia(0.25);
+  }
+  .lost-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(9 8 7 / 0.5), transparent 40%, rgb(9 8 7 / 0.9));
+  }
+  .lost-inner {
+    position: relative;
+    padding-bottom: 12vh;
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+// The mark: a K whose arms open like split strata, with the sun rising in the gap.
+interface Props {
+  class?: string;
+  wordmark?: boolean;
+  title?: string;
+}
+const { class: cls = '', wordmark = false, title = 'Kiln Linux' } = Astro.props;
+---
+
+<svg
+  class:list={['kiln-logo', cls]}
+  viewBox={wordmark ? '0 0 190 64' : '0 0 64 64'}
+  role="img"
+  aria-label={title}
+>
+  <path fill="currentColor" d="M10 8h9v48h-9z"></path>
+  <path class="arm arm-up" fill="currentColor" d="M19 29.5 42.5 8H55L27.5 32.5z"></path>
+  <path class="arm arm-down" fill="currentColor" d="M27.5 31.5 55 56H42.5L19 34.5z"></path>
+  <path class="sun" fill="var(--accent)" d="M37 32a8 8 0 0 1 16 0z"></path>
+  {wordmark && (
+    <g fill="currentColor">
+      <path d="M78 18h6v28h-6z" />
+      <path d="M84 30.6 97 18h8.4L88.6 34.2z" />
+      <path d="M88.6 32.2 106 46h-8.6L84 35.6z" />
+      <path d="M112 18h6v28h-6z" />
+      <path d="M125 18h6v22h14v6h-20z" />
+      <path d="M151 18h6.4L171 37.6V18h6v28h-6.4L157 26.4V46h-6z" />
+    </g>
+  )}
+</svg>
+
+<style>
+  .kiln-logo {
+    display: block;
+    overflow: visible;
+  }
+  .arm,
+  .sun {
+    transition: transform 420ms var(--ease-out-expo);
+    transform-box: fill-box;
+  }
+  .sun {
+    transform-origin: 50% 100%;
+  }
+  /* Hover: the strata part a little further and the sun lifts. */
+  :global(a:hover) > .kiln-logo .arm-up,
+  :global(a:focus-visible) > .kiln-logo .arm-up {
+    transform: translate(1.5px, -1.5px);
+  }
+  :global(a:hover) > .kiln-logo .arm-down,
+  :global(a:focus-visible) > .kiln-logo .arm-down {
+    transform: translate(1.5px, 1.5px);
+  }
+  :global(a:hover) > .kiln-logo .sun,
+  :global(a:focus-visible) > .kiln-logo .sun {
+    transform: translateY(-2px) scale(1.12);
+  }
+</style>

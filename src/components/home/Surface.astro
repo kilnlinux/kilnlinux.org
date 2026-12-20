@@ -1,0 +1,91 @@
+---
+const points = [
+  {
+    k: 'Start small',
+    v: 'Kiln is planned to install a desktop, a terminal and little else. You add the rest, and you can remove anything you added.',
+  },
+  {
+    k: 'Stay current',
+    v: 'Arch Linux packages, released continuously. No version jumps every two years, no frozen software.',
+  },
+  {
+    k: 'Know your system',
+    v: 'Settings live in plain files you can read, diff and keep under version control.',
+  },
+];
+---
+
+<section
+  id="surface"
+  class="surface"
+  data-scene
+  data-chapter="01"
+  data-chapter-name="The surface"
+  aria-labelledby="surface-title"
+>
+  <div class="wrap">
+    <h2 id="surface-title" class="display-l surface-title" data-haze>
+      Your system.
+      <br />
+      Your rules.
+    </h2>
+    <ol class="surface-points">
+      {points.map((p, i) => (
+        <li data-reveal="line" style={`--i:${i}`}>
+          <span class="label">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="text-xl font-normal tracking-tight md:text-2xl">{p.k}</h3>
+          <p class="prose-k text-[0.98rem]">{p.v}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="label coords">Illustrative terrain · Inspired by Gale Crater · Not a map</p>
+  </div>
+</section>
+
+<style>
+  .surface {
+    position: relative;
+    z-index: 1;
+    min-height: 160svh;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 18svh;
+    background: linear-gradient(180deg, transparent 0%, transparent 45%, rgb(9 8 7 / 0.55) 100%);
+  }
+  .surface-title {
+    margin-top: 1.5rem;
+    max-width: 12ch;
+    text-shadow: 0 2px 60px rgb(9 8 7 / 0.45);
+  }
+  .surface-points {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+    margin-top: clamp(3rem, 9vh, 6rem);
+  }
+  .surface-points li {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(245 240 233 / 0.22);
+  }
+  .surface-points li:nth-child(2) {
+    margin-top: 3rem;
+  }
+  .surface-points li:nth-child(3) {
+    margin-top: 6rem;
+  }
+  .coords {
+    margin-top: 4rem;
+    text-align: right;
+  }
+  @media (max-width: 860px) {
+    .surface-points {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .surface-points li:nth-child(n) {
+      margin-top: 0;
+    }
+  }
+</style>

@@ -1,0 +1,235 @@
+---
+// Geological cross-section: each stratum is one layer of the operating system.
+const layers = [
+  {
+    name: 'KDE Plasma',
+    role: 'Desktop',
+    note: 'A complete, configurable desktop with Kiln defaults.',
+    color: '#C9A18B',
+  },
+  {
+    name: 'Wayland',
+    role: 'Display',
+    note: 'Modern display protocol. XWayland runs older X11 apps.',
+    color: '#B9785A',
+  },
+  {
+    name: 'Pacman',
+    role: 'Packages',
+    note: 'Arch’s package manager and repositories, plus Kiln’s own.',
+    color: '#A8553A',
+  },
+  {
+    name: 'Btrfs',
+    role: 'Filesystem',
+    note: 'Copy-on-write subvolumes with snapshots before changes.',
+    color: '#8F3824',
+  },
+  {
+    name: 'Limine',
+    role: 'Boot',
+    note: 'A small, fast bootloader that can list snapshots to boot.',
+    color: '#5E2A1D',
+  },
+  {
+    name: 'Arch Linux',
+    role: 'Rolling release',
+    note: 'The base: current packages, released continuously.',
+    color: '#3A1D15',
+  },
+];
+// Wavy stratum outlines, generated once at build time.
+const W = 1200;
+const band = (y: number, amp: number, seed: number) => {
+  const pts: string[] = [];
+  for (let x = 0; x <= W; x += 40) {
+    const v = Math.sin(x * 0.006 + seed) * amp + Math.sin(x * 0.019 + seed * 2.3) * amp * 0.35;
+    pts.push(`${x},${(y + v).toFixed(1)}`);
+  }
+  return pts;
+};
+const H = 58;
+const paths = layers.map((_, i) => {
+  const top = band(40 + i * H, 7 + i, i * 1.7);
+  const bottom = band(40 + (i + 1) * H, 7 + i + 1, (i + 1) * 1.7).reverse();
+  return `M${top.join(' L')} L${bottom.join(' L')} Z`;
+});
+---
+
+<section
+  id="foundation"
+  class="foundation"
+  data-chapter="02"
+  data-chapter-name="The foundation"
+  aria-labelledby="foundation-title"
+>
+  <div class="foundation-pin" data-foundation>
+    <div class="wrap foundation-grid">
+      <div class="foundation-head">
+        <h2 id="foundation-title" class="display-l mt-6">
+          <span class="mask">
+            <span data-mask>Built on Arch.</span>
+          </span>
+          <span class="mask">
+            <span data-mask class="text-dust">
+              Refined by Kiln.
+            </span>
+          </span>
+        </h2>
+        <p class="lede mt-8">
+          Kiln uses Arch’s packages and tooling as they are, then adds defaults, modules and recovery on top.
+          Read the cross-section from the surface down.
+        </p>
+      </div>
+
+      <figure class="section-fig" aria-labelledby="strata-caption">
+        <svg
+          viewBox={`0 0 ${W} ${40 + layers.length * H + 60}`}
+          class="strata"
+          role="img"
+          aria-labelledby="strata-caption"
+        >
+          <defs>
+            <pattern id="sediment" width="24" height="6" patternUnits="userSpaceOnUse">
+              <path d="M0 3h24" stroke="#000" stroke-opacity=".18" stroke-width=".6"></path>
+            </pattern>
+            <filter id="rough">
+              <feTurbulence baseFrequency=".035 .5" numOctaves="2" seed="4"></feTurbulence>
+              <feDisplacementMap in="SourceGraphic" scale="5"></feDisplacementMap>
+            </filter>
+          </defs>
+          {paths.map((d, i) => (
+            <g class="stratum" data-stratum={i} style={`--i:${i}`}>
+              <path d={d} fill={layers[i]!.color} filter="url(#rough)" />
+              <path d={d} fill="url(#sediment)" />
+            </g>
+          ))}
+        </svg>
+        <ol class="strata-labels">
+          {layers.map((l, i) => (
+            <li data-label={i} style={`--i:${i}`}>
+              <span class="label">
+                {String(i + 1).padStart(2, '0')} · {l.role}
+              </span>
+              <strong>{l.name}</strong>
+              <span class="note">{l.note}</span>
+            </li>
+          ))}
+        </ol>
+        <figcaption id="strata-caption" class="sr-only">
+          Cross-section of Kiln Linux, top to bottom: {layers.map((l) => `${l.name} (${l.role})`).join(', ')}.
+        </figcaption>
+      </figure>
+      <dl class="strata-notes">
+        {layers.map((l) => (
+          <div>
+            <dt>{l.name}</dt>
+            <dd>{l.note}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .foundation {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(
+      180deg,
+      rgb(9 8 7 / 0.55) 0%,
+      var(--color-carbon) 22%,
+      var(--color-carbon) 100%
+    );
+  }
+  .foundation-pin {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: 7rem;
+  }
+  .foundation-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 5vw, 6rem);
+    align-items: center;
+  }
+  .mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+  .mask > span {
+    display: block;
+  }
+  .section-fig {
+    position: relative;
+  }
+  .strata {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .strata-labels {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: 40fr repeat(6, 58fr) 60fr;
+    pointer-events: none;
+  }
+  .strata-labels li {
+    grid-row: calc(var(--i) + 2);
+    display: grid;
+    grid-template-columns: 9.5rem 7.5rem 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding-left: 1rem;
+    color: var(--color-bone);
+    text-shadow: 0 1px 12px rgb(0 0 0 / 0.5);
+  }
+  .strata-labels li .label {
+    color: rgb(245 240 233 / 0.75);
+  }
+  .strata-labels strong {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+    letter-spacing: -0.02em;
+  }
+  .note {
+    font-size: 0.85rem;
+    color: rgb(245 240 233 / 0.82);
+  }
+  .strata-notes {
+    display: none;
+  }
+  @media (max-width: 1100px) {
+    .strata-notes {
+      display: grid;
+      gap: 0.9rem;
+      font-size: 0.92rem;
+    }
+    .strata-notes dt {
+      font-family: var(--font-display);
+    }
+    .strata-notes dd {
+      color: var(--color-muted);
+    }
+    .foundation-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .strata-labels li {
+      grid-template-columns: 1fr 1.3fr;
+    }
+    .note {
+      display: none;
+    }
+  }
+  /* Phones: the drawing alone, names and notes listed below it. */
+  @media (max-width: 700px) {
+    .strata-labels {
+      display: none;
+    }
+  }
+</style>

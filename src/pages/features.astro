@@ -1,0 +1,203 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/ui/PageHead.astro';
+import Status from '../components/ui/Status.astro';
+
+const features = [
+  {
+    id: 'arch',
+    title: 'Arch underneath, unchanged',
+    kind: 'planned' as const,
+    body: [
+      'Kiln installs packages from the official Arch Linux repositories and adds a small Kiln repository for its own tools, themes and defaults.',
+      'Because the base is Arch, the Arch Wiki applies. The AUR works. pacman behaves as it does on Arch.',
+    ],
+    code: 'sudo pacman -Syu',
+  },
+  {
+    id: 'rolling',
+    title: 'A rolling release you control',
+    kind: 'planned' as const,
+    body: [
+      'New kernels, Mesa and Plasma arrive when Arch ships them. Kiln plans to take a snapshot before each update and show Kiln and Arch news before you apply it.',
+      'If an update misbehaves, roll back. Update again when the fix lands.',
+    ],
+  },
+  {
+    id: 'plasma',
+    title: 'KDE Plasma on Wayland',
+    kind: 'planned' as const,
+    body: [
+      'One desktop: a floating panel, Kiln colour schemes, keyboard shortcuts close to Plasma’s defaults, and fractional scaling.',
+      'XWayland is included for applications that still need X11.',
+    ],
+  },
+  {
+    id: 'modules',
+    title: 'Modules instead of bloat',
+    kind: 'proposed' as const,
+    body: [
+      'Gaming, development, printing, virtualisation and more are modules: named groups of packages and settings. Add them at install time or later; remove them cleanly.',
+      'Dependencies between modules are explicit. Gaming brings Multimedia, and Kiln tells you why.',
+    ],
+    code: 'kilnctl module add gaming',
+  },
+  {
+    id: 'profiles',
+    title: 'Hardware-aware performance profiles',
+    kind: 'proposed' as const,
+    body: [
+      'Power Saver, Balanced, Performance and Gaming profiles adjust CPU energy preference, background activity and GPU state using standard kernel interfaces.',
+      'Every profile is readable in kiln.toml. Custom profiles are yours to define.',
+    ],
+    code: 'kilnctl profile set gaming',
+  },
+  {
+    id: 'snapshots',
+    title: 'Btrfs snapshots and Limine',
+    kind: 'proposed' as const,
+    body: [
+      'Kiln lays out Btrfs subvolumes so the system can roll back while /home stays untouched. Limine, a small and fast bootloader, can list snapshots at boot.',
+      'Snapshots do not replace backups, and Kiln will say so wherever it shows them.',
+    ],
+  },
+  {
+    id: 'config',
+    title: 'Reproducible configuration',
+    kind: 'proposed' as const,
+    body: [
+      'kiln.toml describes the desktop, modules, profile and snapshot policy. Keep it in git, install a second machine from it, or diff two systems.',
+    ],
+    code: '[modules]\ngaming = true\ndevelopment = true',
+  },
+  {
+    id: 'minimal',
+    title: 'Minimal preinstalled software',
+    kind: 'planned' as const,
+    body: [
+      'A fresh install is a desktop, a terminal, a file manager and system tools. No office suite you did not ask for, no duplicate apps, no telemetry.',
+    ],
+  },
+  {
+    id: 'utilities',
+    title: 'kilnctl and the Control Center',
+    kind: 'proposed' as const,
+    body: [
+      'One command-line tool and one graphical app for what Kiln adds: modules, profiles, snapshots and updates. Both call the standard tools underneath, so you can use those tools directly.',
+    ],
+  },
+];
+---
+
+<Base
+  title="Features"
+  description="What Kiln Linux adds to Arch: Plasma on Wayland, modules, performance profiles, Btrfs snapshots with Limine, and reproducible configuration."
+>
+  <PageHead
+    title="Built on Arch.<br/>Refined by Kiln."
+    lede="Everything Kiln adds, what it is for, and how far along it is. Labels show what is planned and what is still a proposal."
+    image="bolivar"
+  />
+  <div class="wrap feat">
+    <nav class="feat-index" aria-label="On this page">
+      <p class="label mb-4">On this page</p>
+      <ol>
+        {features.map((f, i) => (
+          <li>
+            <a class="link" href={`#${f.id}`}>
+              <span class="label">{String(i + 1).padStart(2, '0')}</span> {f.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <div class="feat-list">
+      {features.map((f, i) => (
+        <section id={f.id} class="feat-item" aria-labelledby={`${f.id}-h`}>
+          <div class="feat-meta">
+            <span class="feat-num">{String(i + 1).padStart(2, '0')}</span>
+            <Status kind={f.kind} />
+          </div>
+          <div>
+            <h2 id={`${f.id}-h`} class="display-m text-[clamp(1.75rem,3vw,2.75rem)]!">
+              {f.title}
+            </h2>
+            {f.body.map((p) => (
+              <p class="prose-k mt-4">{p}</p>
+            ))}
+            {f.code && <pre class="feat-code"><code>{f.code}</code></pre>}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .feat {
+    display: grid;
+    grid-template-columns: 16rem 1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    padding-bottom: 8rem;
+  }
+  .feat-index {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+    align-self: start;
+  }
+  .feat-index ol {
+    display: grid;
+    gap: 0.6rem;
+    font-size: 0.88rem;
+  }
+  .feat-index .label {
+    margin-right: 0.5rem;
+  }
+  .feat-item {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 2rem;
+    padding: 3.5rem 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .feat-meta {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    justify-items: start;
+  }
+  .feat-num {
+    font-family: var(--font-display);
+    font-weight: 200;
+    font-size: 3.5rem;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--color-dust);
+  }
+  .feat-code {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    background: var(--color-carbon);
+    border-left: 2px solid var(--color-ember);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-bone);
+    overflow-x: auto;
+  }
+  @media (max-width: 960px) {
+    .feat {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .feat-index {
+      position: static;
+    }
+    .feat-item {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+    .feat-meta {
+      grid-auto-flow: column;
+      align-items: center;
+    }
+  }
+</style>

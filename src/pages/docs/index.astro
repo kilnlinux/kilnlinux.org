@@ -1,0 +1,166 @@
+---
+import { ArrowRight } from 'lucide-react';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/ui/PageHead.astro';
+import Status from '../../components/ui/Status.astro';
+import { sections, sortedDocs } from '../../lib/docs';
+const docs = await sortedDocs();
+// Tiny search index embedded in the page: titles, descriptions and body text.
+const index = docs.map((d) => ({
+  id: d.id,
+  t: d.data.title,
+  d: d.data.description,
+  b: (d.body ?? '')
+    .replace(/[`#>*|_\-[\]()]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .toLowerCase(),
+}));
+---
+
+<Base
+  title="Documentation"
+  description="Kiln Linux documentation: installation preparation, modules, updates, package management, recovery, configuration and troubleshooting."
+>
+  <PageHead
+    title="Read before<br/>you forge."
+    lede="Guides marked Verified work today on Arch-based systems. Guides marked Proposed describe how Kiln is planned to work."
+    image="none"
+  >
+    <div class="search mt-10" role="search">
+      <label for="doc-q" class="sr-only">
+        Search documentation
+      </label>
+      <input
+        id="doc-q"
+        type="search"
+        placeholder="Search the docs, e.g. “snapshot” or “pacman”"
+        autocomplete="off"
+      />
+      <p class="label mt-3" id="doc-count" aria-live="polite">
+        {docs.length} guides
+      </p>
+    </div>
+  </PageHead>
+
+  <div class="wrap docs-home">
+    {sections.map((s) => (
+      <section class="docs-sec" data-sec aria-labelledby={`sec-${s.replace(/\s/g, '')}`}>
+        <h2 id={`sec-${s.replace(/\s/g, '')}`} class="label">
+          {s}
+        </h2>
+        <ul>
+          {docs
+            .filter((d) => d.data.section === s)
+            .map((d) => (
+              <li data-doc={d.id}>
+                <a href={`/docs/${d.id}`} class="doc-link">
+                  <span class="doc-t">{d.data.title}</span>
+                  <span class="doc-d">{d.data.description}</span>
+                  <Status kind={d.data.status} />
+                  <span class="arrow" aria-hidden="true">
+                    <ArrowRight size={16} strokeWidth={1.5} />
+                  </span>
+                </a>
+              </li>
+            ))}
+        </ul>
+      </section>
+    ))}
+    <p class="label" id="doc-empty" hidden>
+      No guides match. Try a shorter word.
+    </p>
+  </div>
+  <script type="application/json" id="doc-index" set:html={JSON.stringify(index)} />
+</Base>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#doc-q')!;
+  const count = document.querySelector('#doc-count')!;
+  const empty = document.querySelector<HTMLElement>('#doc-empty')!;
+  const index: { id: string; t: string; d: string; b: string }[] = JSON.parse(
+    document.querySelector('#doc-index')!.textContent!,
+  );
+  input.addEventListener('input', () => {
+    const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const doc of index) {
+      const hay = `${doc.t} ${doc.d} ${doc.b}`.toLowerCase();
+      const hit = terms.every((t) => hay.includes(t));
+      document.querySelector<HTMLElement>(`[data-doc="${doc.id}"]`)!.hidden = !hit;
+      if (hit) shown++;
+    }
+    document
+      .querySelectorAll<HTMLElement>('[data-sec]')
+      .forEach((s) => (s.hidden = !s.querySelector('li:not([hidden])')));
+    count.textContent = terms.length ? `${shown} of ${index.length} guides` : `${index.length} guides`;
+    empty.hidden = shown > 0;
+  });
+</script>
+
+<style>
+  .search input {
+    width: 100%;
+    max-width: 40rem;
+    height: 3.5rem;
+    padding: 0 1.25rem;
+    background: var(--color-carbon);
+    border: 1px solid rgb(245 240 233 / 0.2);
+    font-size: 1.05rem;
+    transition: border-color 200ms;
+  }
+  .search input:focus {
+    outline: none;
+    border-color: var(--color-ember);
+  }
+  .docs-home {
+    display: grid;
+    gap: 3.5rem;
+    padding-bottom: 8rem;
+  }
+  .docs-sec ul {
+    margin-top: 1rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .doc-link {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) 2fr auto 2rem;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--color-line);
+    transition:
+      background 200ms,
+      padding 260ms var(--ease-out-expo);
+  }
+  .doc-link:hover {
+    background: rgb(245 240 233 / 0.03);
+    padding-left: 0.75rem;
+  }
+  .doc-t {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+  }
+  .doc-d {
+    color: var(--color-muted);
+    font-size: 0.92rem;
+  }
+  .doc-link .arrow {
+    transition: transform 240ms var(--ease-out-expo);
+  }
+  .doc-link:hover .arrow {
+    transform: translateX(4px);
+  }
+  @media (max-width: 760px) {
+    .doc-link {
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem 1rem;
+    }
+    .doc-d {
+      grid-column: 1;
+    }
+    .doc-link .arrow {
+      display: none;
+    }
+  }
+</style>

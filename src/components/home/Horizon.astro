@@ -1,0 +1,97 @@
+---
+import { ArrowRight } from 'lucide-react';
+import { site } from '../../config/site';
+---
+
+<section
+  id="horizon"
+  class="horizon"
+  data-scene
+  data-chapter="07"
+  data-chapter-name="The horizon"
+  aria-labelledby="horizon-title"
+>
+  <div class="horizon-spacer" aria-hidden="true"></div>
+  <div class="wrap horizon-inner">
+    <h2 id="horizon-title" class="horizon-title" data-horizon-title>
+      <span>A rolling release</span>
+      <span>you control.</span>
+    </h2>
+    <div class="horizon-row">
+      <p class="lede">
+        Kiln Linux is being built in the open toward a {site.targetYear} release. Read the plans and be there
+        for the first public build.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/download" class="btn" data-magnetic>
+          Release status{' '}
+          <span class="arrow" aria-hidden="true">
+            <ArrowRight size={16} strokeWidth={1.5} />
+          </span>
+        </a>
+        <a href="/docs" class="btn btn-ghost" data-magnetic>
+          Read the docs
+        </a>
+        <a href="/download" class="btn btn-ghost" data-magnetic>
+          Release status
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .horizon {
+    position: relative;
+    z-index: 1;
+    min-height: 200svh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(
+      180deg,
+      var(--color-basalt) 0%,
+      rgb(33 27 24 / 0) 22%,
+      transparent 70%,
+      rgb(9 8 7 / 0.7) 100%
+    );
+  }
+  .horizon-spacer {
+    flex: 1;
+  }
+  .horizon-inner {
+    position: sticky;
+    bottom: 0;
+    padding-bottom: clamp(3rem, 10vh, 7rem);
+  }
+  .horizon-title {
+    margin-top: 1.5rem;
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(3rem, 9.5vw, 11rem);
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+    text-shadow: 0 2px 60px rgb(9 8 7 / 0.5);
+  }
+  .horizon-title span {
+    display: block;
+  }
+  .horizon-title span:last-child {
+    padding-left: 1.2em;
+    color: var(--color-amber);
+  }
+  .horizon-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(245 240 233 / 0.2);
+  }
+  @media (max-width: 640px) {
+    .horizon-title span:last-child {
+      padding-left: 0;
+    }
+  }
+</style>

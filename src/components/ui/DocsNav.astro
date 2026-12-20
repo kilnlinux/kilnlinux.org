@@ -1,0 +1,57 @@
+---
+import { sections, sortedDocs } from '../../lib/docs';
+interface Props {
+  current?: string;
+}
+const { current } = Astro.props;
+const docs = await sortedDocs();
+---
+
+<nav class="dn" aria-label="Documentation">
+  {sections.map((s) => (
+    <div class="dn-group">
+      <p class="label">{s}</p>
+      <ul>
+        {docs
+          .filter((d) => d.data.section === s)
+          .map((d) => (
+            <li>
+              <a href={`/docs/${d.id}`} aria-current={d.id === current ? 'page' : undefined}>
+                {d.data.title}
+              </a>
+            </li>
+          ))}
+      </ul>
+    </div>
+  ))}
+</nav>
+
+<style>
+  .dn {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .dn ul {
+    margin-top: 0.6rem;
+    display: grid;
+    border-left: 1px solid var(--color-line);
+  }
+  .dn a {
+    display: block;
+    padding: 0.35rem 0 0.35rem 1rem;
+    margin-left: -1px;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    border-left: 1px solid transparent;
+    transition:
+      color 160ms,
+      border-color 160ms;
+  }
+  .dn a:hover {
+    color: var(--color-bone);
+  }
+  .dn a[aria-current='page'] {
+    color: var(--color-bone);
+    border-left-color: var(--color-ember);
+  }
+</style>

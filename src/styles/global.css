@@ -1,0 +1,291 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/sora/wght.css';
+@import '@fontsource-variable/instrument-sans/wght.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+@theme {
+  --color-obsidian: #090807;
+  --color-carbon: #100e0d;
+  --color-volcanic: #171311;
+  --color-basalt: #211b18;
+  --color-iron: #8f3824;
+  --color-mars: #c6502e;
+  --color-ember: #e76b36;
+  --color-amber: #ff985f;
+  --color-dust: #c9a18b;
+  --color-bone: #f5f0e9;
+  --color-muted: #a79a91;
+  --color-line: rgb(245 240 233 / 0.12);
+
+  --font-display: 'Sora Variable', 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Instrument Sans Variable', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+:root {
+  --accent: var(--color-ember);
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --nav-h: 4.5rem;
+  color-scheme: dark;
+}
+
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-out-expo);
+}
+
+@layer base {
+  html {
+    background: var(--color-obsidian);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--nav-h) + 1rem);
+  }
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  ::selection {
+    background: var(--color-ember);
+    color: var(--color-obsidian);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    font-weight: 400;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1680px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* Small technical label: mono, tracked caps. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .label-accent {
+    color: var(--color-amber);
+  }
+
+  .display-xl {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(3.5rem, 13vw, 15rem);
+    line-height: 0.86;
+    letter-spacing: -0.055em;
+  }
+  .display-l {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(2.6rem, 7.2vw, 8.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+  }
+  .display-m {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(2rem, 4.4vw, 4.75rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .lede {
+    font-size: clamp(1.0625rem, 1.25vw, 1.3rem);
+    line-height: 1.55;
+    color: color-mix(in oklab, var(--color-bone) 82%, var(--color-muted));
+    max-width: 38ch;
+  }
+  .prose-k {
+    color: color-mix(in oklab, var(--color-bone) 78%, var(--color-muted));
+    max-width: 62ch;
+  }
+
+  .chapter {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .chapter::after {
+    content: '';
+    height: 1px;
+    flex: 0 0 3.5rem;
+    background: currentColor;
+    opacity: 0.4;
+  }
+
+  .rule {
+    height: 1px;
+    background: var(--color-line);
+  }
+
+  /* Buttons: no pills, no glow. A hairline frame and a moving arrow. */
+  .btn {
+    --b: var(--color-bone);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 3.25rem;
+    padding: 0 1.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-obsidian);
+    background: var(--b);
+    border: 1px solid var(--b);
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      color 220ms var(--ease-out-expo),
+      border-color 220ms var(--ease-out-expo),
+      transform 260ms var(--ease-out-expo);
+    cursor: pointer;
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 280ms var(--ease-out-expo);
+  }
+  .btn:hover::before,
+  .btn:focus-visible::before {
+    transform: scaleY(1);
+  }
+  .btn:hover,
+  .btn:focus-visible {
+    border-color: var(--accent);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-ghost {
+    color: var(--color-bone);
+    background: transparent;
+    border-color: rgb(245 240 233 / 0.35);
+  }
+  .btn-ghost:hover,
+  .btn-ghost:focus-visible {
+    color: var(--color-obsidian);
+  }
+  .arrow {
+    display: inline-flex;
+    vertical-align: -0.15em;
+  }
+  .btn .arrow {
+    transition: transform 240ms var(--ease-out-expo);
+  }
+  .btn:hover .arrow,
+  .btn:focus-visible .arrow {
+    transform: translateX(4px);
+  }
+
+  .link {
+    background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 1px;
+    transition: background-size 260ms var(--ease-out-expo);
+  }
+  .link:hover,
+  .link:focus-visible {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-amber);
+    border: 1px solid color-mix(in oklab, var(--color-amber) 40%, transparent);
+    padding: 0.2rem 0.5rem;
+  }
+
+  .grain {
+    position: absolute;
+    inset: -50%;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+  }
+
+  .skip {
+    position: fixed;
+    left: 1rem;
+    top: 1rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    background: var(--color-bone);
+    color: var(--color-obsidian);
+    transform: translateY(-200%);
+  }
+  .skip:focus {
+    transform: none;
+  }
+
+  .sr-only-focusable:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Motion off: OS setting or the site's own toggle (html[data-motion='reduce']). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-motion='reduce'] *,
+html[data-motion='reduce'] *::before,
+html[data-motion='reduce'] *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+}

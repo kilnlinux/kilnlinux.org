@@ -1,0 +1,127 @@
+.kp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--color-line);
+}
+.kp-tabs button {
+  position: relative;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: color 180ms;
+}
+.kp-tabs button::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--color-ember);
+  transform: scaleX(0);
+  transition: transform 280ms var(--ease-out-expo);
+}
+.kp-tabs button:hover,
+.kp-tabs button[aria-selected='true'] {
+  color: var(--color-bone);
+}
+.kp-tabs button[aria-selected='true']::after {
+  transform: scaleX(1);
+}
+.kp-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding-top: 2.5rem;
+}
+.kp-viz {
+  width: 100%;
+  height: auto;
+}
+.kp-t {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: var(--color-muted);
+}
+.kp-core {
+  fill: var(--color-ember);
+  transition: opacity 360ms var(--ease-out-expo);
+}
+.kp-frame {
+  fill: none;
+  stroke: rgb(245 240 233 / 0.25);
+}
+.kp-fill {
+  fill: var(--color-mars);
+  transition:
+    y 600ms var(--ease-out-expo),
+    height 600ms var(--ease-out-expo);
+}
+.kp-fan {
+  animation: kpSpin calc(4.2s - var(--fan) * 3.6s) linear infinite;
+}
+.kp-blade {
+  fill: var(--color-dust);
+}
+.kp-svc {
+  fill: var(--color-amber);
+  transition: opacity 300ms;
+}
+@keyframes kpSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.kp-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}
+.kp-intent {
+  color: var(--color-muted);
+  margin-top: 0.25rem;
+}
+.kp-copy ul {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.6rem;
+}
+.kp-copy li {
+  padding-left: 1.25rem;
+  position: relative;
+}
+.kp-copy li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 0.6rem;
+  height: 1px;
+  background: var(--color-ember);
+}
+.kp-fine {
+  margin-top: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+@media (max-width: 860px) {
+  .kp-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kp-fan {
+    animation: none;
+  }
+}
+:root[data-motion='reduce'] .kp-fan {
+  animation: none;
+}

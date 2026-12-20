@@ -1,0 +1,24 @@
+{
+  "status": "in-development",
+  "statusLabel": "In development",
+  "targetWindow": "2027",
+  "current": null,
+  "previous": [],
+  "mirrors": [],
+  "signingKey": { "fingerprint": "", "url": "" },
+  "requirements": {
+    "minimum": [
+      ["Architecture", "x86-64 (x86-64-v2 or newer planned)"],
+      ["Firmware", "UEFI"],
+      ["Memory", "4 GB RAM"],
+      ["Storage", "30 GB"],
+      ["Graphics", "GPU with a Wayland-capable driver"]
+    ],
+    "recommended": [
+      ["Memory", "8 GB RAM or more"],
+      ["Storage", "60 GB SSD or NVMe"],
+      ["Graphics", "AMD, Intel or NVIDIA (open kernel modules)"],
+      ["Network", "Internet connection during install"]
+    ]
+  }
+}

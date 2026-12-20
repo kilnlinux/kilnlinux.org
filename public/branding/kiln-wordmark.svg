@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" role="img" aria-label="Kiln Linux">
+  <title>Kiln Linux</title>
+  <path fill="#F5F0E9" d="M10 8h9v48h-9z"/>
+  <path fill="#F5F0E9" d="M19 29.5 42.5 8H55L27.5 32.5z"/>
+  <path fill="#F5F0E9" d="M27.5 31.5 55 56H42.5L19 34.5z"/>
+  <path fill="#E76B36" d="M37 32a8 8 0 0 1 16 0z"/>
+  <!-- Letterforms are paths so the wordmark needs no font. -->
+  <g fill="#F5F0E9">
+    <path d="M78 18h6v28h-6z"/>
+    <path d="M84 30.6 97 18h8.4L88.6 34.2z"/>
+    <path d="M88.6 32.2 106 46h-8.6L84 35.6z"/>
+    <path d="M112 18h6v28h-6z"/>
+    <path d="M125 18h6v22h14v6h-20z"/>
+    <path d="M151 18h6.4L171 37.6V18h6v28h-6.4L157 26.4V46h-6z"/>
+  </g>
+  <g fill="none" stroke="#A79A91" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="square">
+    <path d="M195.2 18v26.8H207"/>
+    <path d="M214.2 18v28"/>
+    <path d="M222.2 46V18l16 28V18"/>
+    <path d="M246.2 18v19a8 8 0 0 0 16 0V18"/>
+    <path d="M269 18l17 28m0-28-17 28"/>
+  </g>
+</svg>

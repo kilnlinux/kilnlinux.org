@@ -1,0 +1,19 @@
+---
+// Small honest label for unreleased features.
+interface Props {
+  kind?: 'proposed' | 'verified' | 'mixed' | 'planned';
+}
+const { kind = 'planned' } = Astro.props;
+const text = { proposed: 'Proposed', verified: 'Verified', mixed: 'Verified + proposed', planned: 'Planned' }[
+  kind
+];
+---
+
+<span class:list={['tag', kind === 'verified' && 'is-verified']}>{text}</span>
+
+<style>
+  .is-verified {
+    color: #9cc9a6;
+    border-color: rgb(156 201 166 / 0.4);
+  }
+</style>
