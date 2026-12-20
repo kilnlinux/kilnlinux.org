@@ -20,12 +20,3 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
----
-
-Third-party assets keep their own terms and are not covered by this licence:
-Mars photographs (NASA/JPL-Caltech/MSSS), the Sora, Instrument Sans and
-IBM Plex Mono typefaces (SIL Open Font License 1.1) and Lucide icons (ISC).
-See ASSET_CREDITS.md.
-
-The Kiln Linux name and logo identify the project. The MIT licence covers the
-code; it does not grant permission to present another project as Kiln Linux.
