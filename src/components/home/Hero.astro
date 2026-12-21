@@ -2,6 +2,7 @@
 import { site } from '../../config/site';
 import { ArrowRight } from 'lucide-react';
 import Logo from '../brand/Logo.astro';
+import Countdown from './Countdown.astro';
 ---
 
 <div class="intro" data-intro aria-hidden="true">
@@ -20,6 +21,10 @@ import Logo from '../brand/Logo.astro';
   data-chapter-name="Arrival"
 >
   <div class="wrap hero-grid">
+    <div class="hero-count reveal-a" style="--d:1">
+      <Countdown />
+    </div>
+
     <h1 id="hero-title" class="display-xl hero-title" data-hero-title>
       <span class="line">
         <span class="reveal-b" style="--d:1">
@@ -101,6 +106,11 @@ import Logo from '../brand/Logo.astro';
   }
   .hero-title .line > span {
     display: inline-block;
+  }
+  .hero-count {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-top: 1rem;
   }
   .hero-copy {
     grid-column: 8 / -1;

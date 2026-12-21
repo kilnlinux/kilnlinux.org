@@ -1,0 +1,122 @@
+---
+import { site } from '../../config/site';
+
+const readable = new Date(site.releaseDate).toLocaleDateString('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const units = [
+  ['d', 'Days'],
+  ['h', 'Hours'],
+  ['m', 'Minutes'],
+  ['s', 'Seconds'],
+] as const;
+---
+
+<div class="countdown" data-countdown={site.releaseDate}>
+  <p class="label">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="label-accent">First public build</span>
+    <time datetime={site.releaseDate}>{readable}</time>
+  </p>
+  <div class="units" aria-hidden="true" data-units>
+    {units.map(([k, name]) => (
+      <div class="unit">
+        <span class="num" data-unit={k}>
+          --
+        </span>
+        <span class="label">{name}</span>
+      </div>
+    ))}
+  </div>
+  <p class="label-accent out" hidden data-out>
+    Out now
+  </p>
+</div>
+
+<script>
+  const el = document.querySelector<HTMLElement>('[data-countdown]');
+  if (el) {
+    const target = Date.parse(el.dataset.countdown!);
+    const num = (k: string) => el.querySelector<HTMLElement>(`[data-unit="${k}"]`)!;
+    const [d, h, m, s] = [num('d'), num('h'), num('m'), num('s')];
+    const pad = (n: number) => String(n).padStart(2, '0');
+    let id = 0;
+    const tick = () => {
+      const left = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      if (left === 0) {
+        el.querySelector<HTMLElement>('[data-units]')!.hidden = true;
+        el.querySelector<HTMLElement>('[data-out]')!.hidden = false;
+        clearInterval(id);
+        return;
+      }
+      d.textContent = pad(Math.floor(left / 86400));
+      h.textContent = pad(Math.floor(left / 3600) % 24);
+      m.textContent = pad(Math.floor(left / 60) % 60);
+      s.textContent = pad(left % 60);
+    };
+    tick();
+    id = window.setInterval(tick, 1000);
+  }
+</script>
+
+<style>
+  .countdown > .label {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-bone);
+  }
+  .units {
+    display: flex;
+    gap: clamp(1rem, 3vw, 3rem);
+    margin-top: 1rem;
+  }
+  .unit {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .num,
+  .out {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(2.75rem, 8vw, 7.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-bone);
+    text-shadow: 0 2px 50px rgb(9 8 7 / 0.35);
+  }
+  .out {
+    margin-top: 1rem;
+    color: var(--color-amber);
+  }
+  .unit:last-child .num {
+    color: var(--color-amber);
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-amber);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgb(231 107 54 / 0.5);
+    }
+    50% {
+      box-shadow: 0 0 0 5px rgb(231 107 54 / 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dot {
+      animation: none;
+    }
+  }
+</style>

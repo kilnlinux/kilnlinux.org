@@ -9,6 +9,8 @@ export const site = {
     'Kiln Linux is a lightweight, modular Arch-based distribution in development for 2027: KDE Plasma on Wayland, Btrfs snapshots, Limine and hardware-aware profiles.',
   status: 'In development',
   targetYear: 2027,
+  /** First public build. Drives the home page countdown. */
+  releaseDate: '2027-01-02T00:00:00Z',
   links: {
     github: 'https://github.com/kilnlinux',
     discussions: '',
