@@ -8,8 +8,9 @@
 | Instrument Sans (variable) | Fontsource `@fontsource-variable/instrument-sans` | SIL Open Font License 1.1 | Body type |
 | IBM Plex Mono | Fontsource `@fontsource/ibm-plex-mono` | SIL Open Font License 1.1 | Labels, code |
 | Lucide icons | `lucide-react` | ISC | Desktop demo and builder UI |
+| Kiln logo | KilnLinux/logo.png | Licence unconfirmed | Site, icons and social image |
 
-Original work in this repository: the Kiln logo and wordmark, favicon, social image composition, the procedural
+Original work in this repository: social image composition, the procedural
 terrain, sky, rock and dust shaders, and all illustrations (strata, hardware and recovery diagrams).
 
 Policy: download assets locally, never hotlink; add a row here with source and terms before using anything new.

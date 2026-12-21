@@ -43,7 +43,7 @@ const jsonLd = {
       '@id': orgId,
       name: site.name,
       url: origin.href,
-      logo: new URL('/apple-touch-icon.png', origin).href,
+      logo: new URL('/branding/logo.png', origin).href,
       sameAs: Object.values(site.links).filter(Boolean),
     },
     {
@@ -70,7 +70,6 @@ const jsonLd = {
     <meta name="theme-color" content="#090807" />
     <meta name="color-scheme" content="dark" />
     <link rel="preload" href={soraLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {noindex && <meta name="robots" content="noindex" />}

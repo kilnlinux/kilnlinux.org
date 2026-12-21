@@ -302,13 +302,7 @@ export default function Desktop({ wallpapers, autoOpen = ['files', 'terminal'] }
             aria-label="Application launcher"
             onClick={() => dispatch({ type: 'launcher' })}
           >
-            <svg viewBox="0 0 64 64" aria-hidden="true">
-              <path
-                fill="currentColor"
-                d="M10 8h9v48h-9zM19 29.5 42.5 8H55L27.5 32.5zM27.5 31.5 55 56H42.5L19 34.5z"
-              />
-              <path fill="var(--kd-accent)" d="M37 32a8 8 0 0 1 16 0z" />
-            </svg>
+            <img src="/branding/mark.png" width="18" height="18" alt="" />
           </button>
           <ul className="kd-tasks">
             {order.map((a) => {

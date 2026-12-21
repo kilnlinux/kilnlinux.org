@@ -247,10 +247,6 @@
   color: var(--kd-fg);
   transition: background 140ms;
 }
-.kd-launch svg {
-  width: 18px;
-  height: 18px;
-}
 .kd-launch:hover,
 .kd-launch[aria-expanded='true'] {
   background: var(--kd-hover);

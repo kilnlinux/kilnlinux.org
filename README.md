@@ -1,9 +1,6 @@
 <p align="center">
   <a href="https://www.kilnlinux.org">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="public/branding/kiln-wordmark.svg">
-      <img src="public/branding/kiln-wordmark-mono.svg" alt="Kiln Linux" width="360">
-    </picture>
+    <img src="public/branding/logo.png" alt="Kiln Linux" width="144">
   </a>
 </p>
 
@@ -101,7 +98,7 @@ src/
 ├── data/          release, benchmarks, modules
 ├── layouts/       base layout with SEO and structured data
 └── pages/         routes
-public/branding/   logo, wordmark and monochrome versions
+public/branding/   logo, web icon and social image
 tests/             Playwright tests
 ```
 
